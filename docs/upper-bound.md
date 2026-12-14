@@ -291,5 +291,8 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
   derives the geometric bound from the basis and the lift hypotheses. The
   vertical kernel construction and the density argument in the quotient remain.
 - **§4:** [FourierUniform.lean](../RealLattice/Erdos336Real/FourierUniform.lean)
-  proves the coefficient estimate in Steps 1–2. It still needs the prefix-set
-  hypotheses, translation estimate and passage to a limiting character.
+  proves the coefficient estimate in Steps 1–2. [FourierTranslation.lean](../RealLattice/Erdos336Real/FourierTranslation.lean)
+  and [FourierLimit.lean](../RealLattice/Erdos336Real/FourierLimit.lean) prove
+  Steps 3–4 given the coefficient and translation bounds. We still need to
+  establish these hypotheses for the prefix sets and turn the limiting
+  character into real lifts of the basis.
