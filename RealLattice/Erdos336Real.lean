@@ -1,9 +1,5 @@
-import Erdos336Real.DensityDoubling
-import Erdos336Real.DensityIncrement
-import Erdos336Real.DensityLower
-import Erdos336Real.DensityUpper
-import Erdos336Real.DensityWindowSelect
-import Erdos336Real.DensityWords
+import Erdos336Real.DensityGrowth
+import Erdos336Real.PrefixGrowth
 import Erdos336Real.RegionQuotientCount
 import Erdos336Real.RegionQuotientCover
 import Erdos336Real.Setup
