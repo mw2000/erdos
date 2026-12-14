@@ -8,6 +8,9 @@ if ! command -v elan >/dev/null; then
 fi
 time elan toolchain install "$(cat lean-toolchain)"
 
-# The Mathlib-based real-lattice package lives apart from the core library.
-time (cd RealLattice && lake exe cache get Mathlib.Algebra.Order.Archimedean.Real.Basic \
-  Mathlib.Tactic.Linarith Mathlib.Tactic.FieldSimp)
+# Cache just the Mathlib modules imported by the separate real-lattice package.
+time (
+  cd RealLattice
+  mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Erdos336Real/*.lean | sort -u)
+  lake exe cache get "${modules[@]}"
+)

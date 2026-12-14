@@ -1,2 +1,3 @@
+import Erdos336Real.DensityDoubling
 import Erdos336Real.Setup
 import Erdos336Real.TriangleReal
