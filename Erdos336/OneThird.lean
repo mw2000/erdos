@@ -35,34 +35,42 @@ theorem digits_eq {b t y t' y' : Nat} (low : t < b) (low' : t' < b)
   simp only [Nat.add_mul_div_right _ _ pos, Nat.div_eq_of_lt low, Nat.div_eq_of_lt low'] at rest
   omega
 
-/-- Write `c = j + q r`. Either `(t, y) = (j, q)` or `(r, q - 1)` reaches `c`
+/-- Base-`b` digits: `c = j + q b` with `j < b`, and `q < n` when `c < n b`. -/
+theorem exists_digits {b n c : Nat} (below : c < n * b) :
+    ∃ q j, c = j + q * b ∧ j < b ∧ q < n := by
+  have pos : 0 < b := by
+    cases b with
+    | zero => simp at below
+    | succ b => exact Nat.succ_pos b
+  refine ⟨c / b, c % b, ?_, Nat.mod_lt c pos, (Nat.div_lt_iff_lt_mul pos).mpr below⟩
+  have := Nat.mod_add_div c b
+  rw [Nat.mul_comm b] at this; omega
+
+/-- Covering for `d = r` and `m = (s + 1) r + 2s + 1` whenever `r ≥ 3s + 1`.
+Write `c = j + q r`. Either `(t, y) = (j, q)` or `(r, q - 1)` reaches `c`
 directly, or `(j + 2s + 1, q + s + 1)` reaches `c + m`. -/
-theorem oneThird_covers (pos : 1 ≤ s) :
-    CoversResidues (oneThirdModulus s) (3 * s + 1) (3 * s + 1) := by
+theorem quotient_covers {r m : Nat} (pos : 1 ≤ s) (wide : 3 * s + 1 ≤ r)
+    (modulus : m = (s + 1) * r + (2 * s + 1)) : CoversResidues m r r := by
   intro c below
-  let m := oneThirdModulus s
-  have modulus : m = 3 * (s * s) + 6 * s + 2 := rfl
-  have wide : m < (s + 2) * (3 * s + 1) := by grind
-  obtain ⟨q, j, digits, low, top⟩ : ∃ q j, c = j + q * (3 * s + 1) ∧ j < 3 * s + 1 ∧ q ≤ s + 1 := by
-    refine ⟨c / (3 * s + 1), c % (3 * s + 1), ?_, Nat.mod_lt c (by omega), ?_⟩
-    · have := Nat.mod_add_div c (3 * s + 1)
-      rw [Nat.mul_comm (3 * s + 1)] at this; omega
-    · have := (Nat.div_lt_iff_lt_mul (by omega : 0 < 3 * s + 1)).mpr (Nat.lt_trans below wide)
-      omega
+  have room : m < (s + 2) * r := by rw [modulus, Nat.add_mul (s + 1) 1]; omega
+  obtain ⟨q, j, digits, low, top⟩ := exists_digits (Nat.lt_trans below room)
   have direct : c % m = c := Nat.mod_eq_of_lt below
   by_cases straight : 0 < j ∧ q ≤ j
   · exact ⟨j, by omega, straight.1, q, straight.2, by rw [← digits]; exact direct⟩
   by_cases carry : j = 0 ∧ 0 < q
   · obtain ⟨p, rfl⟩ : ∃ p, q = p + 1 := ⟨q - 1, by omega⟩
-    refine ⟨3 * s + 1, Nat.le_refl _, by omega, p, by omega, ?_⟩
-    have shape : 3 * s + 1 + p * (3 * s + 1) = c := by
-      rw [digits, carry.1, Nat.add_mul, Nat.one_mul]; omega
+    refine ⟨r, Nat.le_refl r, by omega, p, by omega, ?_⟩
+    have shape : r + p * r = c := by rw [digits, carry.1, Nat.add_mul, Nat.one_mul]; omega
     rw [shape]; exact direct
   · -- Invariant here: `j ≤ s` and `q ≤ j + s`, so `y ≤ t ≤ r`.
     refine ⟨j + 2 * s + 1, by omega, by omega, q + s + 1, by omega, ?_⟩
-    have shape : j + 2 * s + 1 + (q + s + 1) * (3 * s + 1) = c + m := by
-      rw [digits, modulus]; grind
+    have shape : j + 2 * s + 1 + (q + s + 1) * r = c + m := by
+      rw [digits, modulus, show q + s + 1 = q + (s + 1) by omega, Nat.add_mul]; omega
     rw [shape, Nat.add_mod_right]; exact direct
+
+theorem oneThird_covers (pos : 1 ≤ s) :
+    CoversResidues (oneThirdModulus s) (3 * s + 1) (3 * s + 1) :=
+  quotient_covers pos (Nat.le_refl _) (by unfold oneThirdModulus; grind)
 
 /-- `c = s + (s + 1) r` needs all `r` summands. Its lifts below `3m` are
 `c = s + (s + 1) r`, whose digit `s` is below its quotient, and
