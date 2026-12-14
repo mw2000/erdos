@@ -117,12 +117,14 @@ such that for every `r ≥ R`, every attainable `k` satisfies `3k ≤ r² + C r`
 The verified quadratic bound above has leading coefficient `9/4`, too large
 to establish this sufficient condition.
 
-For the paper's least order `s`, a largest exact order exists once one basis
-of least order `s` has an exact order
-([`AttainableLeast.greatest`](Erdos336/LeastAttainment.lean)). That witness
-also gives `k ≤ h r` for every `r ≥ s` with `r ≥ 2`
-(`AttainableLeast.le_extremal`). Picking a largest element of an undecidable
-bounded set uses excluded middle.
+[`LeastLimit.lean`](Erdos336/LeastLimit.lean) proves that the paper's maximum
+`g(r)` exists for every `r ≥ 2` and satisfies `r² + 3r ≤ 3g(r) + 4` and
+`g(r) ≤ h(r)`. Thus `problemLeast_of_upper` uses the same `UpperOneThird`
+hypothesis for the original formulation.
+
+The [proposed upper bound](docs/upper-bound.md) and its
+[density-growth lemma](docs/density-growth.md) are informal arguments under
+review. Neither supplies a Lean proof of `UpperOneThird`.
 
 ```sh
 printf 'import Erdos336.LeastAttainment\n#print axioms Erdos336.extremal_exists\n#print axioms Erdos336.AttainableLeast.greatest\n' | lake env lean --stdin
