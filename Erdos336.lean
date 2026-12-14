@@ -20,4 +20,22 @@ def CoversExactly (A : BasisSet) (k : Nat) : Prop :=
 def ExactOrder (A : BasisSet) (k : Nat) : Prop :=
   CoversExactly A k ∧ ∀ j < k, ¬ CoversExactly A j
 
+def Attainable (r k : Nat) : Prop :=
+  ∃ A, OrderAtMost A r ∧ ExactOrder A k
+
+/-- Require an attained maximum. No value is prescribed at 0 or 1. -/
+def Extremal (h : Nat → Nat) : Prop :=
+  ∀ r ≥ 2, Attainable r (h r) ∧ ∀ k, Attainable r k → k ≤ h r
+
+/-- For each positive `d`, eventually |h(r)/r² − 1/3| < 1/d.
+Clear denominators on both sides to avoid division and truncated subtraction. -/
+def TendsToOneThird (h : Nat → Nat) : Prop :=
+  ∀ d : Nat, 0 < d → ∃ N : Nat, ∀ r ≥ N, 2 ≤ r →
+    d * (3 * h r) < d * r^2 + 3 * r^2 ∧
+    d * r^2 < d * (3 * h r) + 3 * r^2
+
+/-- Candidate answer to #336. The existence clause prevents vacuous convergence. -/
+def Problem336 : Prop :=
+  (∃ h, Extremal h) ∧ ∀ h, Extremal h → TendsToOneThird h
+
 end Erdos336
