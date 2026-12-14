@@ -1,6 +1,6 @@
 # Density growth for sumsets in ℤ × T
 
-> **Status: informal argument, reviewed, with corrections pending recheck.** One referee checked Lemmas 1–7 line by line. The referee found the results and constants correct and raised four repairs: Lemma 3's thresholds and uniform geodesics, Lemma 6's sign case, the cumulative error target in §7, and notation in Lemma 7. This revision makes those repairs, and they have not been rechecked. Nothing is formalized. The argument replaces the ergodic proof of the density-growth lemma (§3 of the independent-route report) with an elementary one that has explicit constants. It also checks the growth that §4 of that report needs. Please report gaps against the numbered steps below.
+> **Status: informal proof, reviewed by an independent AI agent.** The agent rechecked all four corrections and found no remaining issue. This is not a human review or a Lean verification. The [upper-bound argument](upper-bound.md) uses this lemma twice, for Fourier extraction and for the lattice lift.
 
 **Main result.** Let $G=\mathbb Z\times T$ with $T$ finite abelian. Suppose $X\subset G$ contains $0$, generates $G$, and has lower uniform tail density at least $\delta$, counted over full fibers. Then $d(kX)\ge\min\bigl(\tfrac12,\ \delta+(k-1)\tfrac{\delta}{13}\bigr)$ for every $k\ge1$. Moreover, $2\lceil 7/\delta\rceil\,X$ contains every element of large enough height. Neither constant depends on $|T|$ or on $X$.
 
@@ -276,8 +276,7 @@ This note replaces three ingredients of that proof:
 - the correlation identity, by the Cauchy–Schwarz bound of Lemma 5;
 - the choice of an ergodic minimizer, by the Markov selection in Lemma 7.
 
-## 11. Open points for the referee
+## 11. Dependencies to keep in mind
 
-- The four repairs from the first review should be rechecked: the thresholds at $\eta/(2M_{\max})$ and the uniform geodesics in Lemma 3, the negative case in Lemma 6, the error budget $\beta$ and the bound $P\ge21K/\beta^2$ in §7, and the renamed length $\Lambda$ in Lemma 7.
 - The order of parameter choices in §7 matters. $C(R)$ is a property of the fixed set $X$ and can be huge, so each $R_{i+1}$ must be chosen after $R_i$.
-- §9 depends on how §1 defines the height on $Q$. That definition has not been rechecked here.
+- §9 uses the height on $Q$ defined in §1 of the [upper-bound argument](upper-bound.md). Density counts every element in each height fiber.

@@ -279,8 +279,7 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
 
 - **Lean:** nothing here is formalized. `UpperOneThird` is still a hypothesis
   of `problem336_of_upper`.
-- **Density-growth lemma:** this note depends on (G1), (G2) and (P), whose
-  proof is in [`density-growth.md`](density-growth.md) and is under separate
-  review.
+- **Density-growth lemma:** an independent AI agent rechecked the corrected
+  [informal proof](density-growth.md) of (G1), (G2) and (P).
 - **Not re-derived here:** the staircase description of the minimal
   fundamental domain in §2. Fáry's theorem gives the inequality in any case.
