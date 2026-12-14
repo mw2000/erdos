@@ -3,4 +3,4 @@ defaultTargets = ["Erdos336"]
 
 [[lean_lib]]
 name = "Erdos336"
-globs = ["Erdos336.+"]
+globs = ["Erdos336.*"]
