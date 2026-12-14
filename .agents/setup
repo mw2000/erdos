@@ -9,4 +9,5 @@ fi
 time elan toolchain install "$(cat lean-toolchain)"
 
 # The Mathlib-based real-lattice package lives apart from the core library.
-time (cd RealLattice && lake exe cache get Mathlib.Data.Real.Basic)
+time (cd RealLattice && lake exe cache get Mathlib.Algebra.Order.Archimedean.Real.Basic \
+  Mathlib.Tactic.Linarith Mathlib.Tactic.FieldSimp)
