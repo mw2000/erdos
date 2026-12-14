@@ -7,9 +7,7 @@ import Erdos336Real.DensityWords
 import Erdos336Real.FourierArc
 import Erdos336Real.FourierLimit
 import Erdos336Real.FourierUniform
-import Erdos336Real.PrefixDefect
-import Erdos336Real.PrefixPigeonhole
-import Erdos336Real.PrefixUniform
+import Erdos336Real.PrefixCharacter
 import Erdos336Real.RegionRepresentationBound
 import Erdos336Real.Setup
 import Erdos336Real.TriangleReal
