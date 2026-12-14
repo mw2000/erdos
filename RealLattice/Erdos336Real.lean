@@ -1,3 +1,5 @@
 import Erdos336Real.DensityDoubling
+import Erdos336Real.FourierUniform
+import Erdos336Real.RegionBasis
 import Erdos336Real.Setup
 import Erdos336Real.TriangleReal

@@ -287,6 +287,9 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
   `problem336_of_lattice` and `problemLeast_of_lattice`.
 - **Density-growth lemma:** an independent AI agent rechecked the corrected
   [informal proof](density-growth.md) of (G1), (G2) and (P).
-- **§2 is proved in Lean** (`three_mul_div_le_of_regionCover`, Mathlib
-  package `RealLattice`). The step from the basis to the covering of the plane
-  by translates of `R` in §1 is not.
+- **§§1–2:** [RegionBasis.lean](../RealLattice/Erdos336Real/RegionBasis.lean)
+  derives the geometric bound from the basis and the lift hypotheses. The
+  vertical kernel construction and the density argument in the quotient remain.
+- **§4:** [FourierUniform.lean](../RealLattice/Erdos336Real/FourierUniform.lean)
+  proves the coefficient estimate in Steps 1–2. It still needs the prefix-set
+  hypotheses, translation estimate and passage to a limiting character.

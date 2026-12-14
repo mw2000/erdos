@@ -164,9 +164,11 @@ by `(1, -γ/w)` and `(0, d/w)` covers the plane with translates of
 `0 ≤ x ≤ r + 1, 0 ≤ y ≤ x + 1`, then `3 d / w ≤ (r + 2)²`. No fundamental
 domain or measure theory is needed.
 
-**Still needed:** derive the covering hypothesis from a basis of order at
-most `r` with a thin character. [LatticeConstants.lean](Erdos336/LatticeConstants.lean)
-proves the final arithmetic for both formulations assuming `LatticeBound`.
+[RegionBasis.lean](RealLattice/Erdos336Real/RegionBasis.lean) derives the
+cover from a basis of order at most `r` given lifts in a common interval
+of width `w`, with two distinct values and the required congruence modulo `d`.
+Constructing the lifts with the right `d` and bounding the exact order
+remain necessary for [LatticeBound](Erdos336/LatticeConstants.lean).
 
 ```sh
 printf 'import Erdos336.TriangleCover\n#print axioms Erdos336.PlaneLattice.three_mul_le_of_triangleCovers\n#print axioms Erdos336.cyclic_triangle_sharp\n' | lake env lean --stdin
