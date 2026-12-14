@@ -28,10 +28,43 @@ variable order at most `r` exactly when it is attainable with least variable
 order some `s ≤ r`, so the at-most maximum is the running maximum of `g`.
 Finding the least bound uses excluded middle.
 
+## Periodic witnesses reach one third
+
+**Proved:** for every `s ≥ 1`, with `r = 3s + 1` and `m = 3s² + 6s + 2`, the
+positive integers congruent to `1` or `r + 1` modulo `m` have least variable
+order exactly `r` and exact order `3s² + 6s + 1`
+(`attainableLeast_oneThird`). So every `r ≥ 4` attains an exact order `k`
+with `r² ≤ 3k + 6`, and any attained maximum `h` satisfies the lower half
+of `TendsToOneThird` (`Extremal.eventually_above`). This project has yet to
+prove the matching upper bound.
+
+[`TwoResidue.lean`](Erdos336/TwoResidue.lean) reduces bases with two residue
+classes `1` and `1 + d` modulo `m` to arithmetic modulo `m`. A sum of `t`
+members, `y` of them in the second class, is congruent to `t + y d`, and
+every large integer in that class is reached. So variable order `r` follows
+from reaching every residue with `y ≤ t ≤ r`, and one missed residue rules it
+out. If `d` is invertible, the exact order is `m - 1`: reaching residue
+`(m - 1) + y d ≡ n` with `y ≡ (n + 1) d⁻¹`, while `j < m - 1` summands miss
+`j + (j + 1) d`.
+
+[`OneThird.lean`](Erdos336/OneThird.lean) proves the family. Since
+`3m = r(r + 4) + 1`, `r` has inverse `m - r - 4`. Writing `c = j + q r`,
+either `(t, y) = (j, q)` or `(r, q - 1)` reaches `c`, or `(j + 2s + 1, q + s + 1)`
+reaches `c + m`. The residue `s + (s + 1) r` needs all `r` summands.
+[`SmallCases.lean`](Erdos336/SmallCases.lean) checks witnesses for `h(2) ≥ 4`
+and `h(3) ≥ 7` by computation; `s = 1` gives `h(4) ≥ 10`.
+
+Sources, as cited on [Bloom's page](https://www.erdosproblems.com/336): the
+constant `1/3` is Grekos's lower bound (1988); Erdős and
+Graham proved `h(2) = 4` and the weaker bound `1/4`, Nash proved `h(3) = 7`
+and the upper bound `1/2`, and Plagne proved `10 ≤ h(4) ≤ 11`. We found this
+family by a computer search over two-residue bases and proved it without
+consulting Grekos's construction.
+
 To inspect the proofs' transitive axiom dependencies after building:
 
 ```sh
-printf 'import Erdos336.LeastOrder\n#print axioms Erdos336.ExactOrder.omits_zero\n#print axioms Erdos336.attainable_iff_least\n' | lake env lean --stdin
+printf 'import Erdos336.OneThird\nimport Erdos336.SmallCases\n#print axioms Erdos336.ExactOrder.omits_zero\n#print axioms Erdos336.attainable_iff_least\n#print axioms Erdos336.attainableLeast_oneThird\n#print axioms Erdos336.Extremal.eventually_above\n#print axioms Erdos336.attainableLeast_three_seven\n' | lake env lean --stdin
 ```
 
 ## Upper-bound route
