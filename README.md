@@ -170,9 +170,10 @@ cover from a basis of order at most `r` given lifts in a common interval
 of width `w`, with two distinct values and the required congruence modulo `d`.
 [FourierArc.lean](RealLattice/Erdos336Real/FourierArc.lean) constructs the lifts
 from a thin character. [RegionLift.lean](RealLattice/Erdos336Real/RegionLift.lean)
-finds the positive integer generator `d` of the vertical kernel. Turning the
-resulting geometric inequality into a bound on exact order remains necessary
-for [LatticeBound](Erdos336/LatticeConstants.lean).
+finds the positive integer generator `d` of the vertical kernel.
+[RegionRepresentationBound.lean](RealLattice/Erdos336Real/RegionRepresentationBound.lean)
+derives `LatticeBound` given suitable lifts and eventual coverage of their
+cosets by a bounded number of sums. The coverage hypothesis remains unproved.
 
 ```sh
 printf 'import Erdos336.TriangleCover\n#print axioms Erdos336.PlaneLattice.three_mul_le_of_triangleCovers\n#print axioms Erdos336.cyclic_triangle_sharp\n' | lake env lean --stdin

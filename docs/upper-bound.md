@@ -290,7 +290,9 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
   still need to be combined across all layers to obtain (G1) and (G2).
 - **§§1–2:** [RegionLift.lean](../RealLattice/Erdos336Real/RegionLift.lean)
   constructs the vertical kernel and derives the geometric bound given the
-  lifts. The quotient density and exact-order argument remain.
+  lifts. [RegionRepresentation.lean](../RealLattice/Erdos336Real/RegionRepresentation.lean)
+  bounds the exact order assuming `CosetCovers`. We still need the quotient
+  density argument to establish that coverage with `k ≤ 70 C₀ + 2`.
 - **§4:** [PrefixUniform.lean](../RealLattice/Erdos336Real/PrefixUniform.lean)
   and [PrefixDefect.lean](../RealLattice/Erdos336Real/PrefixDefect.lean) give
   the coefficient and translation bounds under finite prefix hypotheses.
