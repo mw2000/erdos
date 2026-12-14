@@ -4,5 +4,6 @@ import Erdos336Real.DensityLower
 import Erdos336Real.DensityUpper
 import Erdos336Real.DensityWindowSelect
 import Erdos336Real.DensityWords
+import Erdos336Real.PrefixGrowth
 import Erdos336Real.Setup
 import Erdos336Real.UpperConditional
