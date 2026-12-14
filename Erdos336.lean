@@ -38,4 +38,32 @@ def TendsToOneThird (h : Nat → Nat) : Prop :=
 def Problem336 : Prop :=
   (∃ h, Extremal h) ∧ ∀ h, Extremal h → TendsToOneThird h
 
+variable {A : BasisSet} {k n r : Nat}
+
+/-- Padding increases length while preserving both the sum and membership. -/
+theorem Represents.pad (rep : Represents A k n) (zero : A 0) (bound : k ≤ r) :
+    Represents A r n := by
+  induction bound with
+  | refl => exact rep
+  | step _ ih =>
+    obtain ⟨xs, length, sum, members⟩ := ih
+    refine ⟨0 :: xs, by simp [length], by simp [sum], ?_⟩
+    intro x hx
+    rcases List.mem_cons.mp hx with rfl | h
+    · exact zero
+    · exact members x h
+
+theorem OrderAtMost.pad (order : OrderAtMost A r) (zero : A 0) :
+    CoversExactly A r := by
+  obtain ⟨N, cover⟩ := order
+  refine ⟨N, fun n hn => ?_⟩
+  obtain ⟨k, bound, rep⟩ := cover n hn
+  exact rep.pad zero bound
+
+/-- A basis with exact order above its variable bound must omit zero. -/
+theorem ExactOrder.omits_zero (exactOrder : ExactOrder A k) (order : OrderAtMost A r)
+    (gap : r < k) : ¬ A 0 := by
+  intro zero
+  exact exactOrder.2 r gap (order.pad zero)
+
 end Erdos336

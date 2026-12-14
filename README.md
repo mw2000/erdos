@@ -16,3 +16,12 @@ We checked the statement, not the external proof. Instead of real filters,
 we test every tolerance `1/d` for positive integers `d` (arbitrarily small)
 and multiply both strict inequalities by `3 d r² > 0`. This keeps the
 statement in natural arithmetic; the equivalence is not formalized here.
+
+**Proved here:** if a basis of order at most `r` has exact order `k > r`,
+it omits zero. Otherwise we could pad every short representation to length
+`r` without changing its sum or the threshold, contradicting minimality.
+To inspect the proof's transitive axiom dependencies after building:
+
+```sh
+printf 'import Erdos336\n#print axioms Erdos336.ExactOrder.omits_zero\n' | lake env lean --stdin
+```
