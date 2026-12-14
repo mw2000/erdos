@@ -1,4 +1,6 @@
 import Erdos336Real.DensityDoubling
+import Erdos336Real.DensityLower
+import Erdos336Real.DensityWords
 import Erdos336Real.FourierLimit
 import Erdos336Real.FourierUniform
 import Erdos336Real.RegionBasis
