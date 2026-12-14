@@ -283,16 +283,16 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
 
 ## What remains
 
-- **Lean:** proving `LatticeBound` would discharge the hypothesis of both
-  `problem336_of_lattice` and `problemLeast_of_lattice`.
-- **Density growth:** the [window increment](../RealLattice/Erdos336Real/DensityIncrement.lean)
-  and [simultaneous window selection](../RealLattice/Erdos336Real/DensityWindowSelect.lean)
-  still need to be combined across all layers to obtain (G1) and (G2).
+- **Lean:** [PrefixGrowth.lean](../RealLattice/Erdos336Real/PrefixGrowth.lean)
+  reduces both formulations to `NarrowCoverage`.
+- **Density growth:** [DensityGrowth.lean](../RealLattice/Erdos336Real/DensityGrowth.lean)
+  proves (G1) and (G2) for finite abelian fibers.
 - **§§1–2:** [RegionLift.lean](../RealLattice/Erdos336Real/RegionLift.lean)
   constructs the vertical kernel and derives the geometric bound given the
   lifts. [RegionRepresentation.lean](../RealLattice/Erdos336Real/RegionRepresentation.lean)
-  bounds the exact order assuming `CosetCovers`. We still need the quotient
-  density argument to establish that coverage with `k ≤ 70 C₀ + 2`.
+  bounds the exact order assuming `CosetCovers`. [RegionQuotientCover.lean](../RealLattice/Erdos336Real/RegionQuotientCover.lean)
+  derives this coverage from eventual coverage in the quotient. We still
+  need the density and generation estimates to apply (G2) there.
 - **§4:** [PrefixCharacter.lean](../RealLattice/Erdos336Real/PrefixCharacter.lean)
-  derives a thin character from the basis assuming (U). It remains to obtain
-  (U) at `c = 1/1300` from (G1) and (P).
+  derives a thin character from the basis using (U), proved at `c = 1/1300`
+  by `uniformPrefix`.
