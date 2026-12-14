@@ -252,8 +252,9 @@ The parent report also sketches a self-contained proof:
 
 The staircase structure in the second bullet was not independently
 re-derived. The algebra was, and Fáry's theorem covers the lemma either way.
-The report also checked the finite analogue `3n ≤ (h+2)²` exhaustively for
-`n ≤ 80`.
+[TriangleCover.lean](../Erdos336/TriangleCover.lean) proves the discrete
+analogue `3n ≤ (H+2)²` for subgroups of `ℤ²`. This does not establish the
+real-lattice result used here.
 
 ## Conclusion and constants
 
