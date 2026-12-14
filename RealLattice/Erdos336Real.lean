@@ -1,5 +1,8 @@
 import Erdos336Real.DensityDoubling
 import Erdos336Real.FourierUniform
+import Erdos336Real.PrefixDefect
+import Erdos336Real.PrefixPigeonhole
+import Erdos336Real.PrefixUniform
 import Erdos336Real.RegionBasis
 import Erdos336Real.Setup
 import Erdos336Real.TriangleReal
