@@ -1,9 +1,13 @@
 # Erdős #336: exact orders of additive bases
 
-[PrefixGrowth.lean](RealLattice/Erdos336Real/PrefixGrowth.lean) proves
-`UniformPrefix` and reduces both formulations to **one unproved hypothesis**:
-`NarrowCoverage` requires bounded sums of lifted points to cover the relevant
-lattice cosets. The limit proof here is conditional.
+**The limit is `1/3` for both formulations.** For every `r ≥ 2` the maximum
+exact order exists, whether the variable order is at most `r` or exactly `r`.
+In both cases that maximum divided by `r²` tends to `1/3`.
+[`Erdos336Real.problem336_and_least`](RealLattice/Erdos336Real/RegionNarrowCoverage.lean)
+proves both statements without additional hypotheses. Colin Snyder previously
+formalized the at-most version; see [prior work](#prior-work).
+
+## Verify the result
 
 With [Elan](https://lean-lang.org/install/) on `PATH`, run `lake build`.
 Lean is pinned in `lean-toolchain`. The root package has no dependencies.
@@ -11,16 +15,25 @@ For the separate [real-lattice package](RealLattice/lakefile.toml), run
 `lake exe cache get` and then `lake build` from
 `RealLattice/`. Its manifest pins Mathlib to the matching Lean release.
 
+From the repository root, check the full theorem and its axioms:
+
+```sh
+lake -d RealLattice env lean --stdin <<'LEAN'
+import Erdos336Real
+#check Erdos336Real.problem336_and_least
+#print axioms Erdos336Real.problem336_and_least
+LEAN
+```
+
+## The two formulations
+
 [`Erdos336.lean`](Erdos336.lean) follows [Bloom's statement](https://www.erdosproblems.com/336)
 and [Formal Conjectures issue 496](https://github.com/google-deepmind/formal-conjectures/issues/496).
 Order at most `r` allows the number of summands to vary up to `r`; it does
 not require `r` to be minimal. Exact order is the **least** fixed length
 that represents every sufficiently large natural. Repetitions are allowed.
 
-`Problem336` is a proposition, **not a proof**. It asks for attained maxima
-for every `r ≥ 2` and convergence of `h(r)/r²` to the candidate `1/3` in
-[Snyder's Lean statement](https://starfleetmath.com/downloads/verify/erdos-336/erdos-336-solution.zip).
-The external proof built under its pinned dependencies. Instead of real filters,
+`Problem336` states the at-most version. Instead of real filters,
 we test every tolerance `1/d` for positive integers `d` (arbitrarily small)
 and multiply both strict inequalities by `3 d r² > 0`. This keeps the
 statement in natural arithmetic; the equivalence is not formalized here.
@@ -48,8 +61,7 @@ positive integers congruent to `1` or `r + 1` modulo `m` have least variable
 order exactly `r` and exact order `3s² + 6s + 1`
 (`attainableLeast_oneThird`). So every `r ≥ 4` attains an exact order `k`
 with `r² ≤ 3k + 6`, and any attained maximum `h` satisfies the lower half
-of `TendsToOneThird` (`Extremal.eventually_above`). This project has yet to
-prove the matching upper bound.
+of `TendsToOneThird` (`Extremal.eventually_above`).
 
 [`TwoResidue.lean`](Erdos336/TwoResidue.lean) reduces bases with two residue
 classes `1` and `1 + d` modulo `m` to arithmetic modulo `m`. A sum of `t`
@@ -80,14 +92,13 @@ To inspect the proofs' transitive axiom dependencies after building:
 printf 'import Erdos336.OneThird\nimport Erdos336.SmallCases\n#print axioms Erdos336.ExactOrder.omits_zero\n#print axioms Erdos336.attainable_iff_least\n#print axioms Erdos336.attainableLeast_oneThird\n#print axioms Erdos336.Extremal.eventually_above\n#print axioms Erdos336.attainableLeast_three_seven\n' | lake env lean --stdin
 ```
 
-## Upper-bound route
+## A coarse upper bound ensures attainment
 
 **Proved here:** every basis of order at most `r` with exact order `k`
 satisfies `4 k + 3 ≤ 9 r² + 6 r`
 ([`ExactOrder.uniformBound`](Erdos336/UniformBound.lean)). So `h(r)/r²`
 stays below `9/4` asymptotically. This is weaker than Erdős–Graham's `5/4`
-and Nash's `1/2`, and far from the candidate `1/3`. What it gives is a bound
-that depends only on `r`, built from two reusable steps.
+and Nash's `1/2`, but suffices to prove attainment. It uses two steps.
 
 1. [`GapAbsorption`](Erdos336/GapAbsorption.lean) follows the proof of
    Theorem 2 of Erdős and Graham, *On bases with an exact order*
@@ -101,8 +112,9 @@ that depends only on `r`, built from two reusable steps.
    agree modulo `d`, and deleting the block between them keeps the sum and
    the length modulo `d`.
 
-Reaching `1/3` needs the residue step to cost `o(r²)` and the absorption
-step to lose about `r²/3` instead of `5 r²/4`. The published routes to
+## Prior work
+
+The published routes to
 `1/2` (Nash 1993, Plagne 2004) use Kneser's theorem.
 [Snyder's development](https://starfleetmath.com/downloads/verify/erdos-336/erdos-336-solution.zip)
 proves the at-most-order limit `1/3`. A separate audit rebuilt the pinned
@@ -121,19 +133,17 @@ set of all naturals attains exact order `1`, and `uniformBound` caps the rest.
 Choosing these maxima gives `extremal_exists : ∃ h, Extremal h`.
 
 [`Limit.lean`](Erdos336/Limit.lean) proves `problem336_of_upper : UpperOneThird → Problem336`.
-**The remaining hypothesis is unproved:** there must be constants `C` and `R`
-such that for every `r ≥ R`, every attainable `k` satisfies `3k ≤ r² + C r`.
-The verified quadratic bound above has leading coefficient `9/4`, too large
-to establish this sufficient condition.
+The Mathlib package supplies this sharper bound: for every `r ≥ 100`, every
+attainable `k` satisfies `3k ≤ r² + C r` with `C = 2,129,400,000,036`.
 
 [`LeastLimit.lean`](Erdos336/LeastLimit.lean) proves that the paper's maximum
 `g(r)` exists for every `r ≥ 2` and satisfies `r² + 3r ≤ 3g(r) + 4` and
 `g(r) ≤ h(r)`. Thus `problemLeast_of_upper` uses the same `UpperOneThird`
 hypothesis for the original formulation.
 
-The [proposed upper bound](docs/upper-bound.md) and its
-[density-growth lemma](docs/density-growth.md) are informal arguments under
-review. Neither supplies a Lean proof of `UpperOneThird`.
+The [upper-bound argument](docs/upper-bound.md) and its
+[density-growth lemma](docs/density-growth.md) explain the proof and link
+to the corresponding Lean modules.
 
 ```sh
 printf 'import Erdos336.LeastAttainment\n#print axioms Erdos336.extremal_exists\n#print axioms Erdos336.AttainableLeast.greatest\n' | lake env lean --stdin
@@ -141,7 +151,7 @@ printf 'import Erdos336.LeastAttainment\n#print axioms Erdos336.extremal_exists\
 
 ## Triangle covering bound
 
-The proposed upper-bound route needs: if lattice translates of the triangle
+The sharp upper bound uses this fact: if lattice translates of the triangle
 `x, y ≥ 0, x + y ≤ H` cover the plane, then `3 det ≤ H²`.
 
 **Proved here, for subgroups of `ℤ²`:** if every integer point is congruent to
@@ -178,7 +188,8 @@ from a thin character. [RegionLift.lean](RealLattice/Erdos336Real/RegionLift.lea
 finds the positive integer generator `d` of the vertical kernel.
 [RegionRepresentationBound.lean](RealLattice/Erdos336Real/RegionRepresentationBound.lean)
 derives `LatticeBound` given suitable lifts and eventual coverage of their
-cosets by a bounded number of sums. The coverage hypothesis remains unproved.
+cosets by a bounded number of sums. [RegionNarrowCoverage.lean](RealLattice/Erdos336Real/RegionNarrowCoverage.lean)
+proves that coverage by applying density growth to the quotient lattice.
 
 ```sh
 printf 'import Erdos336.TriangleCover\n#print axioms Erdos336.PlaneLattice.three_mul_le_of_triangleCovers\n#print axioms Erdos336.cyclic_triangle_sharp\n' | lake env lean --stdin

@@ -1,11 +1,12 @@
 # Informal proof of the one-third upper bound
 
-**This note is an informal proof, not a Lean proof.** It argues that
+**This note explains the [Lean proof](../RealLattice/Erdos336Real/RegionNarrowCoverage.lean).** It shows that
 `UpperOneThird` holds: there are constants `C` and `R` such that for every
 `r ≥ R`, every basis of order at most `r` with exact order `k` satisfies
 `3k ≤ r² + C r`. [`Limit.lean`](../Erdos336/Limit.lean) proves that this
 hypothesis implies `Problem336`. [LatticeConstants.lean](../Erdos336/LatticeConstants.lean)
-verifies the final arithmetic assuming `LatticeBound`, which remains unproved.
+verifies the final arithmetic from `LatticeBound`, which follows from
+`latticeBound_of_inputs uniformPrefix narrowCoverage`.
 
 The argument depends on one external result: the density-growth lemma in
 [`density-growth.md`](density-growth.md), stated exactly in
@@ -281,18 +282,21 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
 | `k` in §1 | `≤ 70 C₀ + 2` | (G2) |
 | `R` | `100` | (G1) needs `⌈r²/100⌉ ≥ r`; §4 needs `r ≥ 43` |
 
-## What remains
+## How the Lean modules fit together
 
-- **Lean:** [PrefixGrowth.lean](../RealLattice/Erdos336Real/PrefixGrowth.lean)
-  reduces both formulations to `NarrowCoverage`.
+- **Conclusion:** [RegionNarrowCoverage.lean](../RealLattice/Erdos336Real/RegionNarrowCoverage.lean)
+  supplies `NarrowCoverage` to the reduction in [PrefixGrowth.lean](../RealLattice/Erdos336Real/PrefixGrowth.lean),
+  proving both formulations as `problem336_and_least`.
 - **Density growth:** [DensityGrowth.lean](../RealLattice/Erdos336Real/DensityGrowth.lean)
   proves (G1) and (G2) for finite abelian fibers.
 - **§§1–2:** [RegionLift.lean](../RealLattice/Erdos336Real/RegionLift.lean)
   constructs the vertical kernel and derives the geometric bound given the
   lifts. [RegionRepresentation.lean](../RealLattice/Erdos336Real/RegionRepresentation.lean)
   bounds the exact order assuming `CosetCovers`. [RegionQuotientCover.lean](../RealLattice/Erdos336Real/RegionQuotientCover.lean)
-  derives this coverage from eventual coverage in the quotient. We still
-  need the density and generation estimates to apply (G2) there.
+  derives this coverage from eventual coverage in the quotient. The
+  [density estimate](../RealLattice/Erdos336Real/RegionQuotientDensity.lean) and
+  [generation proof](../RealLattice/Erdos336Real/RegionQuotientGenerate.lean)
+  supply the hypotheses of (G2).
 - **§4:** [PrefixCharacter.lean](../RealLattice/Erdos336Real/PrefixCharacter.lean)
   derives a thin character from the basis using (U), proved at `c = 1/1300`
   by `uniformPrefix`.

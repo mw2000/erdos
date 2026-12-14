@@ -1,6 +1,2 @@
-import Erdos336Real.DensityGrowth
-import Erdos336Real.PrefixGrowth
-import Erdos336Real.RegionQuotientCount
-import Erdos336Real.RegionQuotientCover
+import Erdos336Real.RegionNarrowCoverage
 import Erdos336Real.Setup
-import Erdos336Real.UpperConditional
