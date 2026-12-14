@@ -7,3 +7,6 @@ if ! command -v elan >/dev/null; then
     sh -s -- -y --default-toolchain none
 fi
 time elan toolchain install "$(cat lean-toolchain)"
+
+# The Mathlib-based real-lattice package lives apart from the core library.
+(cd RealLattice && lake exe cache get)
