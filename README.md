@@ -30,6 +30,11 @@ Finding the least bound uses excluded middle.
 
 ## Periodic witnesses reach one third
 
+[`EveryOrder.lean`](Erdos336/EveryOrder.lean) handles all three residue
+classes of `r` modulo `3`. For every `r ≥ 2`, `attainableLeast_every`
+constructs a basis of least variable order exactly `r` with exact order `k`
+satisfying `r² + 3r ≤ 3k + 4`. `Extremal.every_le` transfers this bound to `h`.
+
 **Proved:** for every `s ≥ 1`, with `r = 3s + 1` and `m = 3s² + 6s + 2`, the
 positive integers congruent to `1` or `r + 1` modulo `m` have least variable
 order exactly `r` and exact order `3s² + 6s + 1`
@@ -105,8 +110,12 @@ printf 'import Erdos336.UniformBound\n#print axioms Erdos336.ExactOrder.uniformB
 order at most `r` ([`attainable_greatest`](Erdos336/Attainment.lean)). The
 set of all naturals attains exact order `1`, and `uniformBound` caps the rest.
 Choosing these maxima gives `extremal_exists : ∃ h, Extremal h`.
-Together with `Extremal.eventually_above`, this leaves only the upper
-inequality of `TendsToOneThird` to prove here for `Problem336`.
+
+[`Limit.lean`](Erdos336/Limit.lean) proves `problem336_of_upper : UpperOneThird → Problem336`.
+**The remaining hypothesis is unproved:** there must be constants `C` and `R`
+such that for every `r ≥ R`, every attainable `k` satisfies `3k ≤ r² + C r`.
+The verified quadratic bound above has leading coefficient `9/4`, too large
+to establish this sufficient condition.
 
 For the paper's least order `s`, a largest exact order exists once one basis
 of least order `s` has an exact order
