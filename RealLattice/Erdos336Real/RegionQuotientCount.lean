@@ -18,11 +18,9 @@ coordinate of a point of `L`, `κ = s / (d g)` and `E = |t| Y / s`.
 * `card_le_count`: so `F` such points, all mapping into `X`, give
   `|F| ≤ (⌊2Y/s⌋ + 1) · count X h₀ R'` for any height window `[h₀, h₀ + R')`
   containing `[κ (N - E), κ (N + R + E)]`.
-* `le_density`: if every far integer window `[N, N + R)` supplies at least
-  `ρ R - K` such points, then `d(X) ≥ ρ d / (s (⌊2Y/s⌋ + 1))`. With `ρ = 1/r`
-  and `Y = r w`, this is the note's `d(X) ≥ (d/s) / (r (4r + 1))`. The torsion
-  `g` cancels: each height carries `g` points, and heights are `1/κ = dg/s`
-  apart in `n`.
+The density bound itself, `d(X) ≥ ρ d / (s (⌊2Y/s⌋ + 1))` when every far integer
+window `[N, N + R)` supplies `ρ R - K` such points, is not proved here. With
+`ρ = 1/r` and `Y = r w` it would give the note's `d(X) ≥ (d/s) / (r (4r + 1))`.
 -/
 
 namespace Erdos336.Quotient
