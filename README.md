@@ -20,8 +20,16 @@ statement in natural arithmetic; the equivalence is not formalized here.
 **Proved here:** if a basis of order at most `r` has exact order `k > r`,
 it omits zero. Otherwise we could pad every short representation to length
 `r` without changing its sum or the threshold, contradicting minimality.
-To inspect the proof's transitive axiom dependencies after building:
+[`Erdos336/LeastOrder.lean`](Erdos336/LeastOrder.lean) states the
+[original 1980 paper](https://renyi.hu/~p_erdos/1980-22.pdf)'s version, where
+`ord(A)` is the **least** variable bound and `g(r)` maximizes exact order over
+bases with `ord(A) = r`. **Proved there:** an exact order is attainable with
+variable order at most `r` exactly when it is attainable with least variable
+order some `s ≤ r`, so the at-most maximum is the running maximum of `g`.
+Finding the least bound uses excluded middle.
+
+To inspect the proofs' transitive axiom dependencies after building:
 
 ```sh
-printf 'import Erdos336\n#print axioms Erdos336.ExactOrder.omits_zero\n' | lake env lean --stdin
+printf 'import Erdos336.LeastOrder\n#print axioms Erdos336.ExactOrder.omits_zero\n#print axioms Erdos336.attainable_iff_least\n' | lake env lean --stdin
 ```
