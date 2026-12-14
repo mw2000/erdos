@@ -4,8 +4,8 @@
 `UpperOneThird` holds: there are constants `C` and `R` such that for every
 `r ≥ R`, every basis of order at most `r` with exact order `k` satisfies
 `3k ≤ r² + C r`. [`Limit.lean`](../Erdos336/Limit.lean) proves that this
-hypothesis implies `Problem336`. None of the argument below is formalized,
-and `UpperOneThird` remains an unproved hypothesis in Lean.
+hypothesis implies `Problem336`. [LatticeConstants.lean](../Erdos336/LatticeConstants.lean)
+verifies the final arithmetic assuming `LatticeBound`, which remains unproved.
 
 The argument depends on one external result: the density-growth lemma in
 [`density-growth.md`](density-growth.md), stated exactly in
@@ -258,7 +258,9 @@ The report also checked the finite analogue `3n ≤ (h+2)²` exhaustively for
 ## Conclusion and constants
 
 Let `r ≥ 100` and `D > r²/3`. §4 supplies `θ*` with `w ≤ C₀/r²`, and §1 gives
-`3D ≤ (r+2)² r/(r−1) + 15kr + 3`. For `r ≥ 10`, `(r+2)²/(r−1) ≤ r + 6`, so
+`3D ≤ (r+2)² r/(r−1) + 15kr + 3`. For `r ≥ 13`, the difference
+`(r² + 6r)(r−1) − (r+2)²r − 3(r−1) = r(r−13) + 3` is positive.
+This accounts for the full `+3` term and gives
 
   `3D ≤ r² + (15k + 6) r`,  with `k ≤ 70 C₀ + 2` and `C₀ = 1200 · 1300²`.
 
@@ -277,8 +279,8 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
 
 ## What remains
 
-- **Lean:** nothing here is formalized. `UpperOneThird` is still a hypothesis
-  of `problem336_of_upper`.
+- **Lean:** proving `LatticeBound` would discharge the hypothesis of both
+  `problem336_of_lattice` and `problemLeast_of_lattice`.
 - **Density-growth lemma:** an independent AI agent rechecked the corrected
   [informal proof](density-growth.md) of (G1), (G2) and (P).
 - **Not re-derived here:** the staircase description of the minimal
