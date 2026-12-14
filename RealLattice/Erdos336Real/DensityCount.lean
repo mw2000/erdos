@@ -103,6 +103,45 @@ theorem count_eq_card (Y : Set (ℤ × T)) (n : ℤ) (R : ℕ) [DecidablePred (�
   dsimp only
   split_ifs <;> rfl
 
+/-- A window contains every window inside it. -/
+theorem count_le_of_subwindow (Y : Set (ℤ × T)) {n s : ℤ} {R R' : ℕ} (hns : n ≤ s)
+    (hend : s + R' ≤ n + R) : count Y s R' ≤ count Y n R := by
+  obtain ⟨a, rfl⟩ : ∃ a : ℕ, s = n + a := ⟨(s - n).toNat, by omega⟩
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ, R = a + R' + b := ⟨R - a - R', by omega⟩
+  calc count Y (n + a) R' ≤ count Y n a + count Y (n + a) R' := Nat.le_add_left _ _
+    _ = count Y n (a + R') := (count_add Y n a R').symm
+    _ ≤ count Y n (a + R' + b) := count_le_count_add Y n _ b
+
+@[simp] theorem fiber_univ (k : ℤ) : fiber (Set.univ : Set (ℤ × T)) k = Fintype.card T := by
+  classical
+  simp [fiber]
+
+@[simp] theorem count_univ (n : ℤ) (R : ℕ) :
+    count (Set.univ : Set (ℤ × T)) n R = R * Fintype.card T := by
+  simp [count]
+
+/-- Counts add over a pairwise disjoint finite family of sets. -/
+theorem count_iUnion {ι : Type*} [Fintype ι] (S : ι → Set (ℤ × T))
+    (hS : Pairwise fun i j => Disjoint (S i) (S j)) (n : ℤ) (R : ℕ) :
+    count (⋃ i, S i) n R = ∑ i, count (S i) n R := by
+  classical
+  have hfiber : ∀ k, fiber (⋃ i, S i) k = ∑ i, fiber (S i) k := by
+    intro k
+    unfold fiber
+    rw [← card_biUnion]
+    · congr 1
+      ext t
+      simp
+    · intro i _ j _ hij
+      simp only [Function.onFun]
+      rw [disjoint_left]
+      intro t hti htj
+      simp only [mem_filter, mem_univ, true_and] at hti htj
+      exact Set.disjoint_left.mp (hS hij) hti htj
+  unfold count
+  simp_rw [hfiber]
+  exact sum_comm
+
 theorem window_nonneg (Y : Set (ℤ × T)) (n : ℤ) (R : ℕ) : 0 ≤ window Y n R := by
   unfold window
   positivity
