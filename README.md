@@ -1,5 +1,11 @@
 # Erdős #336: exact orders of additive bases
 
+[UpperConditional.lean](RealLattice/Erdos336Real/UpperConditional.lean) reduces
+both formulations to **two unproved hypotheses**. `UniformPrefix` gives a
+lower bound on the density of shifted sums in every sufficiently late window
+of one fixed length. `NarrowCoverage` requires bounded sums of lifted points
+to cover the relevant lattice cosets. The limit proof here is conditional.
+
 With [Elan](https://lean-lang.org/install/) on `PATH`, run `lake build`.
 Lean is pinned in `lean-toolchain`. The root package has no dependencies.
 For the separate [real-lattice package](RealLattice/lakefile.toml), run
