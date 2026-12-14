@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="$HOME/.elan/bin:$PATH"
+if ! command -v elan >/dev/null; then
+  curl --compressed -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+    sh -s -- -y --default-toolchain none
+fi
+time elan toolchain install "$(cat lean-toolchain)"

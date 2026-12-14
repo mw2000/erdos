@@ -1,0 +1,5 @@
+name = "erdos"
+defaultTargets = ["Erdos336"]
+
+[[lean_lib]]
+name = "Erdos336"
