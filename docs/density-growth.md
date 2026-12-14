@@ -1,6 +1,6 @@
 # Density growth for sumsets in ℤ × T
 
-> **Status: informal argument under review.** Nobody has formalized or independently refereed this argument yet. It replaces the ergodic proof of the density-growth lemma (§3 of the independent-route report) with an elementary one that has explicit constants. It also checks the growth that §4 of that report needs. Please report gaps against the numbered steps below.
+> **Status: informal argument, reviewed, with corrections pending recheck.** One referee checked Lemmas 1–7 line by line. The referee found the results and constants correct and raised four repairs: Lemma 3's thresholds and uniform geodesics, Lemma 6's sign case, the cumulative error target in §7, and notation in Lemma 7. This revision makes those repairs, and they have not been rechecked. Nothing is formalized. The argument replaces the ergodic proof of the density-growth lemma (§3 of the independent-route report) with an elementary one that has explicit constants. It also checks the growth that §4 of that report needs. Please report gaps against the numbered steps below.
 
 **Main result.** Let $G=\mathbb Z\times T$ with $T$ finite abelian. Suppose $X\subset G$ contains $0$, generates $G$, and has lower uniform tail density at least $\delta$, counted over full fibers. Then $d(kX)\ge\min\bigl(\tfrac12,\ \delta+(k-1)\tfrac{\delta}{13}\bigr)$ for every $k\ge1$. Moreover, $2\lceil 7/\delta\rceil\,X$ contains every element of large enough height. Neither constant depends on $|T|$ or on $X$.
 
@@ -61,11 +61,19 @@ Give $G$ the word length $|g|$ for the symmetric generating set $(X-X)\setminus\
 
 **Case A: some $g$ has $|g|\ge 2M-2$.** Take a geodesic $0=v_0,v_1,\dots,v_{2M-2}$ and set $g_i=v_{2i}$ for $0\le i<M$. Two distinct $g_i$ are at distance at least $2$. If $(g_i+X)\cap(g_k+X)\ne\emptyset$, then $g_i-g_k\in X-X$ and their distance is at most $1$, a contradiction. So the translates are pairwise disjoint. Let $U=\bigcup_i(g_i+X)$. Each $g_i+x$ has $|g_i+x|\le 2i+1\le 2M-1$.
 
-Let $C_0=\max_i|h(g_i)|$. By (P) for $X$, each translate meets $[0,R)\times T$ in at least $(\delta-\eta/2)(R-2C_0-N_0)m$ elements. That is at least $(\delta-\eta/M)Rm$ for $R$ large.
+The count of each translate comes from (P), applied to $X$ at $\eta/(2M)$ with thresholds $R_X,N_X$. Let $C_0\ge\max_i|h(g_i)|$. If $x\in X$ has height in $[\max(N_X,C_0),\,R-C_0)$, then $g_i+x$ has height in $[0,R)$. Assume $R-2C_0-N_X\ge R_X$. Then that height range is a tail window of length at least $R-2C_0-N_X$, so
+
+$$|(g_i+X)\cap([0,R)\times T)|\ \ge\ \Bigl(\delta-\frac{\eta}{2M}\Bigr)(R-2C_0-N_X)\,m\ \ge\ \Bigl(\delta-\frac{\eta}{M}\Bigr)Rm,$$
+
+where the last step needs $\delta(2C_0+N_X)\le\eta R/(2M)$. That holds when $R\ge 2M(2C_0+N_X)/\eta$, using $\delta\le1$. Summing over the $M$ disjoint translates gives at least $(M\delta-\eta)Rm$.
 
 **Case B: every $g$ has $|g|\le 2M-3$.** Let $U=G$. ∎
 
-For each $g\in U\cap([0,R)\times T)$, fix a shortest representation $g=\sum_{i\le\ell}(x_i-x_i')$ with $x_i,x_i'\in X$. Only finitely many $g$ and finitely many $M$ are used: $M$ ranges up to $M_{\max}=\lceil(1+\delta_0/50)/\delta_0\rceil$, with $\delta_0$ chosen in §6. So we can set
+**Uniform choices.** Lemma 3 is used only for $1\le M\le M_{\max}=\lceil(1+\delta_0/50)/\delta_0\rceil$, with $\delta_0$ fixed in §7. For each such $M$, fix once the case (A or B) and, in Case A, the geodesic and the points $g_i$. Let $C_0$ be the maximum of $|h(g_i)|$ over all these geodesics. Apply (P) to $X$ once, at $\eta/(2M_{\max})$, which is at most $\eta/(2M)$ for every $M$ used, with thresholds $R_X,N_X$. Then the bound above holds for every $M\le M_{\max}$ simultaneously, whenever
+
+$$R\ \ge\ R_X+2C_0+N_X\qquad\text{and}\qquad R\ \ge\ 2M_{\max}(2C_0+N_X)/\eta .$$
+
+For each $g\in U\cap([0,R)\times T)$, fix a shortest representation $g=\sum_{i\le\ell}(x_i-x_i')$ with $x_i,x_i'\in X$. Only finitely many $g$ and finitely many $M$ are used, so we can set
 
 $$C(R)=\max\Bigl(R,\ \max\ |h(x_i)|,\ \max\ |h(x_i')|\Bigr)<\infty,\qquad D(R)=4M_{\max}C(R),$$
 
@@ -142,7 +150,7 @@ The main term satisfies $pa-a^2\ge(1-\delta_0/25)a^2$:
 - For $a\le\tfrac12$ it equals $a^2$.
 - For $\tfrac12<a\le\tfrac12+\delta_0/100$ it equals $a(1-a)$. That is at least $(1-\delta_0/25)a^2$ exactly when $a\le 1/(2-\delta_0/25)$, and $1/(2-x)\ge\tfrac12+x/4$.
 
-Also $2pM\le 4aM\le 12a^2/\delta_0$. Dividing, and using $a\ge\delta_0$,
+Also $0<2pM\le 4aM\le 12a^2/\delta_0$. If $(1-\delta_0/25)a^2-\xi<0$, the bound claimed below is negative and $\Delta\ge0$ (because $Y\subset Y'$) proves it. Otherwise divide, using $a\ge\delta_0$:
 
 $$\Delta\ \ge\ \frac{(1-\delta_0/25)\,\delta_0}{12}-\frac{\xi}{12\delta_0}.$$
 
@@ -152,10 +160,10 @@ Finally, $(1-\tfrac1{50})/12=\tfrac{49}{600}>\tfrac1{13}$. ∎
 
 **Lemma 7.** Fix $K$, $P$, and $\eta,\tau>0$ with $8\eta\le\tau$. Choose:
 
-- (P)-thresholds $R_0,N_0$ valid at $\eta$ for $X$ and for every $Y_j$ with $j\le K$;
+- (P)-thresholds $R_0,N_0$ valid at $\eta$ for $Y_K$ (the lemma uses (P) only for $Y_K$; §7 also uses it for $X$);
 - scales $R_0\le R_1<R_2<\dots<R_{P+1}$ with $R_{i+1}\ge 4PR_i$;
-- $T\ge\max(2R_{P+1},\,16R_{P+1}/\tau)$;
-- by (Q), a starting height $u_0$ far beyond $N_0$, so that $V_0=[u_0,u_0+T)$ has $a_K(V_0)\le d(Y_K)+\eta$.
+- a length $\Lambda\ge\max(2R_{P+1},\,16R_{P+1}/\tau)$ (the letter $T$ is reserved for the torsion group);
+- by (Q), a starting height $u_0$ far beyond $N_0$, so that $V_0=[u_0,u_0+\Lambda)$ has $a_K(V_0)\le d(Y_K)+\eta$.
 
 Then some $i\le P$ and some window $W$ of length $S=R_{i+1}$ inside $V_0$ satisfy both:
 
@@ -164,13 +172,13 @@ Then some $i\le P$ and some window $W$ of length $S=R_{i+1}$ inside $V_0$ satisf
 
 *Proof.* For a layer $Y$ and scale $R$, define the energy
 
-$$E_R=\frac1T\sum_{t=u_0}^{u_0+T-R}Y(t,R)^2\in[0,1].$$
+$$E_R=\frac1\Lambda\sum_{t=u_0}^{u_0+\Lambda-R}Y(t,R)^2\in[0,1].$$
 
-Let $W_u$ be the windows of length $S$ starting at $u\in[u_0,u_0+T-S]$. There are $N_u=T-S+1\ge T/2$ of them.
+Let $W_u$ be the windows of length $S$ starting at $u\in[u_0,u_0+\Lambda-S]$. There are $N_u=\Lambda-S+1\ge \Lambda/2$ of them.
 
 First, expand the square in $V(W_u)$. Use $\frac1S\sum_t Y(t,R)\ge Y(u,S)-2R/S$, and that each $t$ lies in at most $S-R+1$ of the windows. This gives
 
-$$\operatorname{avg}_u V(W_u)\le\frac{T}{N_u}\bigl(E_R-E_S\bigr)+\frac{4R}{S}.$$
+$$\operatorname{avg}_u V(W_u)\le\frac{\Lambda}{N_u}\bigl(E_R-E_S\bigr)+\frac{4R}{S}.$$
 
 Since the left side is nonnegative, $D_i:=E_{R_i}-E_{R_{i+1}}\ge-4R_i/R_{i+1}$. Set $\tilde D_i=D_i+4R_i/R_{i+1}\ge0$. Then $\operatorname{avg}_uV\le2\tilde D_i+4R_i/R_{i+1}$.
 
@@ -182,39 +190,50 @@ By Markov's inequality, fewer than a quarter of the $u$ have $\sum_jV_j>20K/P$.
 
 Next, every $W_u$ has $a_K(W_u)\ge d(Y_K)-\eta$, and
 
-$$\operatorname{avg}_u a_K(W_u)\le\frac{T}{N_u}Y_K(u_0,T)\le d(Y_K)+\eta+\frac{2S}{T}.$$
+$$\operatorname{avg}_u a_K(W_u)\le\frac{\Lambda}{N_u}Y_K(u_0,\Lambda)\le d(Y_K)+\eta+\frac{2S}{\Lambda}.$$
 
-By Markov's inequality again, at most a $(2\eta+2S/T)/(\tau+\eta)\le\tfrac12$ fraction of the $u$ have $a_K(W_u)>d(Y_K)+\tau$. Some $u$ avoids both bad events. ∎
+By Markov's inequality again, at most a $(2\eta+2S/\Lambda)/(\tau+\eta)\le\tfrac38$ fraction (using $8\eta\le\tau$ and $S/\Lambda\le\tau/16$) of the $u$ have $a_K(W_u)>d(Y_K)+\tau$. Since $\tfrac14+\tfrac38<1$, some $u$ avoids both bad events. ∎
 
 ## 7. Proof of the theorem
 
-Fix $\delta_0<\delta$ and $K\ge1$. Choose the parameters in this order:
+**Setup.** Fix $\delta_0\in(0,\delta)$, a number of layers $K\ge1$, a slack $\tau>0$, and an error budget $\beta>0$. Parts 1 and 2 below fix these values. Then choose the remaining parameters in this order:
 
-1. $\tau>0$.
-2. $\eta\le\min(\tau/8,\ \delta-\delta_0)$, which makes every far long window of $X$ have density at least $\delta_0$.
-3. $P$ with $K\sqrt{20K/P}$ small.
-4. The scales $R_i$, each larger than $(2C_0+N_0)/\eta$ and satisfying $R_{i+1}\ge 4PR_i$. Also make each $R_{i+1}$ large compared with $M_{\max}(D(R_i)+C(R_i))$ and with $R_i$.
-5. $T$ and $u_0$ as in Lemma 7.
+1. $M_{\max}=\lceil(1+\delta_0/50)/\delta_0\rceil$, and the geodesics and $C_0$ of Lemma 3. These depend only on $X$ and $\delta_0$.
+2. $\eta\le\min(\tau/8,\ \delta-\delta_0,\ \beta)$.
+3. $P\ge 21K/\beta^2$.
+4. Thresholds from (P): $R_X,N_X$ for $X$ at $\eta/(2M_{\max})$, which also serve at $\eta$, and $R_0,N_0$ for $Y_K$ at $\eta$.
+5. Scales: $R_1\ge\max\bigl(R_0,\ R_X+2C_0+N_X,\ 2M_{\max}(2C_0+N_X)/\eta\bigr)$. Then, one at a time, $R_{i+1}\ge\max\bigl(4PR_i,\ 7M_{\max}(D(R_i)+C(R_i))/\beta\bigr)$. Each $R_{i+1}$ depends on $C(R_i)$, so the scales must be chosen in this order.
+6. $\Lambda$ and $u_0$ as in Lemma 7, with $u_0\ge\max(N_0,N_X)+R_{P+1}+D(R_P)+C(R_P)$. Then every window used below, including the shifted windows in Lemma 4, lies in the tail.
 
-Every error $\xi_1,\xi_2,\xi_3$ then becomes as small as wanted. In particular, $K\xi/(12\delta_0)$ can be made smaller than any fixed positive number.
+Take $W$ (of length $S=R_{i+1}$, with lag scale $R=R_i$) from Lemma 7. The three errors of Lemma 6 then satisfy:
 
-Take $W$ from Lemma 7. Because $Y_j\supset X$, every layer satisfies $a_j(W)\ge a_1(W)\ge\delta_0$. As long as $a_j(W)\le\tfrac12+\delta_0/100$, Lemma 6 applies to the step from layer $j$ to layer $j+1$ inside the same $W$.
+- $\xi_1=\eta\le\beta$, by Lemma 3, since $M\delta\ge M\delta_0\ge 2a$ gives $\min(1,M\delta)-\eta\ge\min(1,2a)-\eta$;
+- $\xi_2=7M(D+C)/S\le\beta$, by the choice of $R_{i+1}$;
+- $\xi_3=\sqrt{V_j+R/S}\le\sqrt{20K/P+1/(4P)}\le\sqrt{21K/P}\le\beta$.
+
+So $\xi\le3\beta$ at every step. Because $W$ is long and in the tail and $\eta\le\delta-\delta_0$, $a_1(W)\ge\delta-\eta\ge\delta_0$. Since $Y_j\supset X$, every layer then has $a_j(W)\ge\delta_0$.
+
+As long as $a_j(W)\le\tfrac12+\delta_0/100$, Lemma 6 applies to the step from layer $j$ to layer $j+1$ inside the same $W$. **The errors add up over the steps:** if the steps $1,\dots,k-1$ all apply, then
+
+$$a_k(W)\ \ge\ \delta_0+(k-1)\frac{\delta_0}{13}-(k-1)\frac{3\beta}{12\delta_0}.$$
 
 **Part 1.** Suppose $d(kX)<\min(\tfrac12,\delta+(k-1)\delta/13)$. Choose $\delta_0<\delta$ so that the gap
 
 $$\gamma=\min\bigl(\tfrac12,\ \delta_0+(k-1)\delta_0/13\bigr)-d(kX)$$
 
-is still positive, and set $K=k$ and $\tau=\gamma/2$. Then every layer has $a_j(W)\le a_k(W)<\tfrac12$, so Lemma 6 applies at all $k-1$ steps:
+is still positive. Set $K=k$, $\tau=\gamma/2$, and $\beta=\delta_0\gamma/k$, so that $P\ge 21k^3/(\delta_0\gamma)^2$. Every layer has $a_j(W)\le a_k(W)\le d(kX)+\tau<\tfrac12$, so all $k-1$ steps apply. The accumulated error is at most $(k-1)\cdot3\beta/(12\delta_0)<\gamma/4$, so
 
-$$a_k(W)\ge\delta_0+(k-1)\delta_0/13-k\xi/(12\delta_0).$$
+$$a_k(W)\ >\ d(kX)+\gamma-\gamma/4\ >\ d(kX)+\tau.$$
 
-The right side exceeds $d(kX)+\tau$, which contradicts the choice of $W$.
+This contradicts Lemma 7's choice of $W$.
 
-**Part 2.** Let $K=\lceil7/\delta\rceil$ and suppose $d(KX)\le\tfrac12$. Take $\tau=\delta_0/200$ and $\delta_0$ close to $\delta$. Every layer has $a_j(W)\le\tfrac12+\tau<\tfrac12+\delta_0/100$, so the chain runs through all $K-1$ steps:
+**Part 2.** Let $K=\lceil7/\delta\rceil$ and suppose $d(KX)\le\tfrac12$. Take $\delta_0\in[0.99\delta,\delta)$, $\tau=\delta_0/200$, and $\beta=\delta_0/(10K)$, so that $P\ge2100K^3/\delta_0^2$. Every layer has $a_j(W)\le\tfrac12+\tau<\tfrac12+\delta_0/100$, so the chain runs through all $K-1$ steps.
 
-$$a_K(W)\ \ge\ \delta_0+(K-1)\frac{\delta_0}{13}-o(1)\ \longrightarrow\ \ge\frac7{13}+\frac{12\delta}{13}\ >\ \frac12+\frac{\delta}{100}\quad(\delta_0\to\delta).$$
+For the main term, $K-1\ge7/\delta-1$ gives
 
-This contradicts $a_K(W)\le\tfrac12+\tau$. So $d(KX)>\tfrac12$, and Lemma 2 finishes the proof with $2K\le14/\delta+2$. ∎
+$$\delta_0+(K-1)\frac{\delta_0}{13}\ \ge\ \frac{12\delta_0}{13}+\frac{7\delta_0}{13\delta}\ \ge\ 0.99\cdot\frac7{13}\ >\ 0.533.$$
+
+The accumulated error is at most $(K-1)\cdot3\beta/(12\delta_0)\le1/40$. So $a_K(W)>0.533-0.025=0.508$. But Lemma 7 gives $a_K(W)\le\tfrac12+\tau\le0.5025$, a contradiction. So $d(KX)>\tfrac12$, and Lemma 2 finishes the proof with $2K\le14/\delta+2$. ∎
 
 A brute-force check on 400 random periodic examples in $\mathbb Z/q\times\mathbb Z/m$, computing $d(kX)$ exactly from residues, found no violation of Part 1. This is a sanity check, not evidence for the proof.
 
@@ -259,6 +278,6 @@ This note replaces three ingredients of that proof:
 
 ## 11. Open points for the referee
 
-- Lemmas 4 and 7 should be checked line by line. The edge-error terms are stated with explicit but generous constants.
+- The four repairs from the first review should be rechecked: the thresholds at $\eta/(2M_{\max})$ and the uniform geodesics in Lemma 3, the negative case in Lemma 6, the error budget $\beta$ and the bound $P\ge21K/\beta^2$ in §7, and the renamed length $\Lambda$ in Lemma 7.
 - The order of parameter choices in §7 matters. $C(R)$ is a property of the fixed set $X$ and can be huge, so each $R_{i+1}$ must be chosen after $R_i$.
 - §9 depends on how §1 defines the height on $Q$. That definition has not been rechecked here.
