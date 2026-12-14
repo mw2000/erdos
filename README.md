@@ -98,3 +98,23 @@ claims `1/3`. We read its statement and file layout only; no code is copied
 ```sh
 printf 'import Erdos336.UniformBound\n#print axioms Erdos336.ExactOrder.uniformBound\n' | lake env lean --stdin
 ```
+
+## Attained maxima
+
+**Proved here:** for every `r ≥ 1` a largest exact order is attainable with
+order at most `r` ([`attainable_greatest`](Erdos336/Attainment.lean)). The
+set of all naturals attains exact order `1`, and `uniformBound` caps the rest.
+Choosing these maxima gives `extremal_exists : ∃ h, Extremal h`.
+Together with `Extremal.eventually_above`, this leaves only the upper
+inequality of `TendsToOneThird` to prove here for `Problem336`.
+
+For the paper's least order `s`, a largest exact order exists once one basis
+of least order `s` has an exact order
+([`AttainableLeast.greatest`](Erdos336/LeastAttainment.lean)). That witness
+also gives `k ≤ h r` for every `r ≥ s` with `r ≥ 2`
+(`AttainableLeast.le_extremal`). Picking a largest element of an undecidable
+bounded set uses excluded middle.
+
+```sh
+printf 'import Erdos336.LeastAttainment\n#print axioms Erdos336.extremal_exists\n#print axioms Erdos336.AttainableLeast.greatest\n' | lake env lean --stdin
+```
