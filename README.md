@@ -1,5 +1,11 @@
 # Erdős #336: exact orders of additive bases
 
+[UpperConditional.lean](RealLattice/Erdos336Real/UpperConditional.lean) reduces
+both formulations to **two unproved hypotheses**. `UniformPrefix` gives a
+lower bound on the density of shifted sums in every sufficiently late window
+of one fixed length. `NarrowCoverage` requires bounded sums of lifted points
+to cover the relevant lattice cosets. The limit proof here is conditional.
+
 With [Elan](https://lean-lang.org/install/) on `PATH`, run `lake build`.
 Lean is pinned in `lean-toolchain`. The root package has no dependencies.
 For the separate [real-lattice package](RealLattice/lakefile.toml), run
@@ -170,9 +176,10 @@ cover from a basis of order at most `r` given lifts in a common interval
 of width `w`, with two distinct values and the required congruence modulo `d`.
 [FourierArc.lean](RealLattice/Erdos336Real/FourierArc.lean) constructs the lifts
 from a thin character. [RegionLift.lean](RealLattice/Erdos336Real/RegionLift.lean)
-finds the positive integer generator `d` of the vertical kernel. Turning the
-resulting geometric inequality into a bound on exact order remains necessary
-for [LatticeBound](Erdos336/LatticeConstants.lean).
+finds the positive integer generator `d` of the vertical kernel.
+[RegionRepresentationBound.lean](RealLattice/Erdos336Real/RegionRepresentationBound.lean)
+derives `LatticeBound` given suitable lifts and eventual coverage of their
+cosets by a bounded number of sums. The coverage hypothesis remains unproved.
 
 ```sh
 printf 'import Erdos336.TriangleCover\n#print axioms Erdos336.PlaneLattice.three_mul_le_of_triangleCovers\n#print axioms Erdos336.cyclic_triangle_sharp\n' | lake env lean --stdin
