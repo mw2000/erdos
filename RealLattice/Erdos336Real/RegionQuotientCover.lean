@@ -110,12 +110,14 @@ theorem cosetCovers_of_eventually_mem {r k : ℕ} {w : ℝ} {H : ℤ}
     linear_combination gap + second
 
 /-- **The `coverage` hypothesis of `RegionRepresentationBound`, from coverage in `Q`.** For
-every lattice shape `{(n, nβ + jd)}`, suppose that whenever `s = (v - u)β + j₀ d`, some
-`k ≤ K` makes `k • X` contain every point of `Q` of large height. Then the lift lattice
-has coset coverage with `m = k r`. -/
+every lattice shape `{(n, nβ + jd)}` with `d` a positive integer and `s = (v - u)β + j₀ d`,
+suppose some `k ≤ K` makes `k • X` contain every point of `Q` of large height. Then the lift
+lattice has coset coverage with `m = k r`. -/
 theorem coverage_of_eventually_mem {r K : ℕ} {w : ℝ} (hu : A u) (hv : A v)
     (differ : y u < y v)
-    (growth : ∀ (β d : ℝ) (j₀ : ℤ), 0 < d → y v - y u = ((v : ℤ) - u : ℤ) * β + j₀ * d →
+    (growth : ∀ (β : ℝ) (d : ℕ) (j₀ : ℤ), 0 < d →
+      (∀ n z, liftLattice A y u n z ↔ ∃ j : ℤ, z = n * β + j * d) →
+      y v - y u = ((v : ℤ) - u : ℤ) * β + j₀ * d →
       ∃ k ≤ K, ∃ H : ℤ, ∀ P : ℤ × ZMod (torsion ((v : ℤ) - u) j₀), H ≤ P.1 →
         P ∈ k • rSums A y u r ((v : ℤ) - u) j₀ β d) :
     ∀ (β : ℝ) (d : ℕ), 0 < d →
@@ -129,7 +131,7 @@ theorem coverage_of_eventually_mem {r K : ℕ} {w : ℝ} (hu : A u) (hv : A v)
     have : v = u := by omega
     subst this
     exact lt_irrefl _ differ
-  obtain ⟨k, kLe, H, eventually⟩ := growth β d j₀ dReal hj₀
+  obtain ⟨k, kLe, H, eventually⟩ := growth β d j₀ dpos shape hj₀
   obtain ⟨N₀, covers⟩ := cosetCovers_of_eventually_mem (k := k) (w := w) shape dReal
     (by linarith) ht rfl rfl hj₀ eventually
   exact ⟨k, kLe, N₀, covers⟩
