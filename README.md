@@ -167,8 +167,11 @@ domain or measure theory is needed.
 [RegionBasis.lean](RealLattice/Erdos336Real/RegionBasis.lean) derives the
 cover from a basis of order at most `r` given lifts in a common interval
 of width `w`, with two distinct values and the required congruence modulo `d`.
-Constructing the lifts with the right `d` and bounding the exact order
-remain necessary for [LatticeBound](Erdos336/LatticeConstants.lean).
+[FourierArc.lean](RealLattice/Erdos336Real/FourierArc.lean) constructs the lifts
+from a thin character. [RegionLift.lean](RealLattice/Erdos336Real/RegionLift.lean)
+finds the positive integer generator `d` of the vertical kernel. Turning the
+resulting geometric inequality into a bound on exact order remains necessary
+for [LatticeBound](Erdos336/LatticeConstants.lean).
 
 ```sh
 printf 'import Erdos336.TriangleCover\n#print axioms Erdos336.PlaneLattice.three_mul_le_of_triangleCovers\n#print axioms Erdos336.cyclic_triangle_sharp\n' | lake env lean --stdin

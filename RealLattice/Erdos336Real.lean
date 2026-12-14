@@ -2,8 +2,9 @@ import Erdos336Real.DensityDoubling
 import Erdos336Real.DensityLower
 import Erdos336Real.DensityUpper
 import Erdos336Real.DensityWords
+import Erdos336Real.FourierArc
 import Erdos336Real.FourierLimit
 import Erdos336Real.FourierUniform
-import Erdos336Real.RegionBasis
+import Erdos336Real.RegionLift
 import Erdos336Real.Setup
 import Erdos336Real.TriangleReal
