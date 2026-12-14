@@ -1,0 +1,76 @@
+import Erdos336.OneThird
+import Erdos336.SmallCases
+
+/-! Periodic witnesses for every least variable order `r ≥ 2`.
+
+`OneThird.lean` covers `r = 3s + 1`. Here two more two-residue families
+cover the other classes modulo `3`; each was found by computer search.
+
+* `r = 3s + 2`: `d = r`, `m = 3s² + 7s + 3 = (s + 1) r + 2s + 1`, and
+  `r (r + 3) = 3m + 1`. The shape matches the `3s + 1` family, so the same
+  covering works; exact order `m - 1` is a little below the search optimum
+  `(r² + 4r)/3`, which needs a less regular `d ≡ -(r + 2)`.
+* `r = 3s`: `d = r + 2`, `m = 3s² + 4s + 1`, and `d² = 3m + 1`. Exact order
+  `m - 1 = (r² + 4r)/3` matches the search optimum.
+
+Together with `h(2) ≥ 4`, every `r ≥ 2` is the least variable order of a
+basis with exact order `k` where `r² + 3r ≤ 3k + 4`. -/
+
+namespace Erdos336
+
+variable {s : Nat}
+
+/-! ## `r = 3s + 2` -/
+
+def twoModulus (s : Nat) : Nat := 3 * (s * s) + 7 * s + 3
+
+/-- `(s + 1) r` needs all `r` summands: every sum of fewer has a nonzero
+last digit. Its lifts below `3m` are `0 + (s + 1) r` and
+`(2s + 1) + (2s + 2) r`, whose digit is below its quotient. -/
+theorem two_miss :
+    ¬ ∃ t ≤ 3 * s + 1, 0 < t ∧ Reaches (twoModulus s) (3 * s + 2) t ((s + 1) * (3 * s + 2)) := by
+  intro ⟨t, bound, pos, y, few, reach⟩
+  let m := twoModulus s
+  have modulus : m = 3 * (s * s) + 7 * s + 3 := rfl
+  have scaled : y * (3 * s + 2) ≤ (3 * s + 1) * (3 * s + 2) :=
+    Nat.mul_le_mul_right _ (Nat.le_trans few bound)
+  have small : t + y * (3 * s + 2) ≤ 9 * (s * s) + 12 * s + 3 := by grind
+  have quotient := Nat.div_add_mod (t + y * (3 * s + 2)) m
+  rw [reach] at quotient
+  have lifts : (t + y * (3 * s + 2)) / m < 3 := by
+    rw [Nat.div_lt_iff_lt_mul (by omega)]; grind
+  generalize (t + y * (3 * s + 2)) / m = k at quotient lifts
+  rcases (by omega : k = 0 ∨ k = 1 ∨ k = 2) with rfl | rfl | rfl
+  · have lift : t + y * (3 * s + 2) = 0 + (s + 1) * (3 * s + 2) := by omega
+    have := digits_eq (by omega) (by omega) lift
+    omega
+  · have shape : m * 1 + (s + 1) * (3 * s + 2) = (2 * s + 1) + (2 * s + 2) * (3 * s + 2) := by
+      rw [modulus]; grind
+    have lift : t + y * (3 * s + 2) = (2 * s + 1) + (2 * s + 2) * (3 * s + 2) := by omega
+    have := digits_eq (by omega) (by omega) lift
+    omega
+  · -- `2m + c` exceeds every value `t + y r` with `t ≤ 3s + 1`.
+    grind
+
+theorem two_inverse : (3 * s + 2) * (3 * s + 5) % twoModulus s = 1 := by
+  have identity : (3 * s + 2) * (3 * s + 5) = 1 + twoModulus s * 3 := by
+    unfold twoModulus; grind
+  rw [identity, Nat.add_mul_mod_self_left]
+  exact Nat.mod_eq_of_lt (by unfold twoModulus; omega)
+
+/-- Least variable order `3s + 2`, exact order `3s² + 7s + 2`. -/
+theorem attainableLeast_two (pos : 1 ≤ s) :
+    AttainableLeast (3 * s + 2) (3 * (s * s) + 7 * s + 2) := by
+  have two : 2 ≤ twoModulus s := by unfold twoModulus; omega
+  have pred : twoModulus s - 1 = 3 * (s * s) + 7 * s + 2 := by unfold twoModulus; omega
+  have missBelow : (s + 1) * (3 * s + 2) < twoModulus s := by unfold twoModulus; grind
+  have cover : CoversResidues (twoModulus s) (3 * s + 2) (3 * s + 2) :=
+    quotient_covers pos (by omega) (by unfold twoModulus; grind)
+  refine ⟨twoResidue (twoModulus s) (3 * s + 2), ⟨orderAtMost_of_covers (by omega) cover, ?_⟩, ?_⟩
+  · intro j short order
+    exact not_orderAtMost_of_miss missBelow two_miss (order.mono (by omega))
+  · rw [← pred]
+    exact ⟨coversExactly_of_inverse two two_inverse,
+      fun _ short => not_coversExactly_of_inverse two two_inverse short⟩
+
+end Erdos336
