@@ -15,7 +15,7 @@ that represents every sufficiently large natural. Repetitions are allowed.
 `Problem336` is a proposition, **not a proof**. It asks for attained maxima
 for every `r ≥ 2` and convergence of `h(r)/r²` to the candidate `1/3` in
 [Snyder's Lean statement](https://starfleetmath.com/downloads/verify/erdos-336/erdos-336-solution.zip).
-We checked the statement, not the external proof. Instead of real filters,
+The external proof built under its pinned dependencies. Instead of real filters,
 we test every tolerance `1/d` for positive integers `d` (arbitrarily small)
 and multiply both strict inequalities by `3 d r² > 0`. This keeps the
 statement in natural arithmetic; the equivalence is not formalized here.
@@ -100,8 +100,9 @@ Reaching `1/3` needs the residue step to cost `o(r²)` and the absorption
 step to lose about `r²/3` instead of `5 r²/4`. The published routes to
 `1/2` (Nash 1993, Plagne 2004) use Kneser's theorem.
 [Snyder's development](https://starfleetmath.com/downloads/verify/erdos-336/erdos-336-solution.zip)
-claims `1/3`. We read its statement and file layout only; no code is copied
-(most of its files carry no license).
+proves the at-most-order limit `1/3`. A separate audit rebuilt the pinned
+theorem with only standard Lean axioms. Independent kernel replay did not
+finish. This repository develops its own argument without copying that code.
 
 ```sh
 printf 'import Erdos336.UniformBound\n#print axioms Erdos336.ExactOrder.uniformBound\n' | lake env lean --stdin

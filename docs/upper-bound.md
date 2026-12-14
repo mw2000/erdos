@@ -285,14 +285,15 @@ holds with `R = 100` and `C = 15(70 C₀ + 2) + 6 ≈ 2.1 · 10¹²`.
 
 - **Lean:** proving `LatticeBound` would discharge the hypothesis of both
   `problem336_of_lattice` and `problemLeast_of_lattice`.
-- **Density-growth lemma:** an independent AI agent rechecked the corrected
-  [informal proof](density-growth.md) of (G1), (G2) and (P).
-- **§§1–2:** [RegionBasis.lean](../RealLattice/Erdos336Real/RegionBasis.lean)
-  derives the geometric bound from the basis and the lift hypotheses. The
-  vertical kernel construction and the density argument in the quotient remain.
-- **§4:** [FourierUniform.lean](../RealLattice/Erdos336Real/FourierUniform.lean)
-  proves the coefficient estimate in Steps 1–2. [FourierTranslation.lean](../RealLattice/Erdos336Real/FourierTranslation.lean)
-  and [FourierLimit.lean](../RealLattice/Erdos336Real/FourierLimit.lean) prove
-  Steps 3–4 given the coefficient and translation bounds. We still need to
-  establish these hypotheses for the prefix sets and turn the limiting
-  character into real lifts of the basis.
+- **Density growth:** the [window increment](../RealLattice/Erdos336Real/DensityIncrement.lean)
+  and [simultaneous window selection](../RealLattice/Erdos336Real/DensityWindowSelect.lean)
+  still need to be combined across all layers to obtain (G1) and (G2).
+- **§§1–2:** [RegionLift.lean](../RealLattice/Erdos336Real/RegionLift.lean)
+  constructs the vertical kernel and derives the geometric bound given the
+  lifts. The quotient density and exact-order argument remain.
+- **§4:** [PrefixUniform.lean](../RealLattice/Erdos336Real/PrefixUniform.lean)
+  and [PrefixDefect.lean](../RealLattice/Erdos336Real/PrefixDefect.lean) give
+  the coefficient and translation bounds under finite prefix hypotheses.
+  We still need suitable prefixes with diverging moduli to apply the
+  [limiting character theorem](../RealLattice/Erdos336Real/FourierLimit.lean)
+  and [construct lifts](../RealLattice/Erdos336Real/FourierArc.lean).
