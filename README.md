@@ -25,3 +25,35 @@ To inspect the proof's transitive axiom dependencies after building:
 ```sh
 printf 'import Erdos336\n#print axioms Erdos336.ExactOrder.omits_zero\n' | lake env lean --stdin
 ```
+
+## Upper-bound route
+
+**Proved here:** every basis of order at most `r` with exact order `k`
+satisfies `4 k + 3 ≤ 9 r² + 6 r`
+([`ExactOrder.uniformBound`](Erdos336/UniformBound.lean)). So `h(r)/r²`
+stays below `9/4` asymptotically. This is weaker than Erdős–Graham's `5/4`
+and Nash's `1/2`, and far from the candidate `1/3`. What it gives is a bound
+that depends only on `r`, built from two reusable steps.
+
+1. [`GapAbsorption`](Erdos336/GapAbsorption.lean) follows the proof of
+   Theorem 2 of Erdős and Graham, *On bases with an exact order*
+   (Acta Arith. 37, 1980), steps (8) to (15). Some `m` has `c ≤ r` summands
+   and also `r + 1` summands. With `d = r + 1 - c`, every large multiple of
+   `d` is a sum of exactly `absorbedLength r d` elements, and
+   `4 · absorbedLength r d ≤ 5 r² + 2 r + 1` (`OrderAtMost.multiplesUniform`).
+2. [`UniformBound`](Erdos336/UniformBound.lean) covers the residues modulo
+   `d` with one more length below `d² + d`. It replaces their `gcd` chain
+   with a pigeonhole step: among prefix sums at lengths `0, d, …, d²`, two
+   agree modulo `d`, and deleting the block between them keeps the sum and
+   the length modulo `d`.
+
+Reaching `1/3` needs the residue step to cost `o(r²)` and the absorption
+step to lose about `r²/3` instead of `5 r²/4`. The published routes to
+`1/2` (Nash 1993, Plagne 2004) use Kneser's theorem.
+[Snyder's development](https://starfleetmath.com/downloads/verify/erdos-336/erdos-336-solution.zip)
+claims `1/3`. We read its statement and file layout only; no code is copied
+(most of its files carry no license).
+
+```sh
+printf 'import Erdos336.UniformBound\n#print axioms Erdos336.ExactOrder.uniformBound\n' | lake env lean --stdin
+```
