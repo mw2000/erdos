@@ -164,4 +164,25 @@ theorem attainableLeast_zero (pos : 1 ≤ s) :
     exact ⟨coversExactly_of_inverse two (zero_inverse pos),
       fun _ short => not_coversExactly_of_inverse two (zero_inverse pos) short⟩
 
+/-! ## Every order -/
+
+/-- **Milestone.** Every `r ≥ 2` is the least variable order of a basis whose
+exact order `k` satisfies `r² + 3r ≤ 3k + 4`. -/
+theorem attainableLeast_every {r : Nat} (big : 2 ≤ r) :
+    ∃ k, AttainableLeast r k ∧ r * r + 3 * r ≤ 3 * k + 4 := by
+  obtain ⟨s, rfl | rfl | rfl⟩ : ∃ s, r = 3 * s ∨ r = 3 * s + 1 ∨ r = 3 * s + 2 :=
+    ⟨r / 3, by omega⟩
+  · exact ⟨_, attainableLeast_zero (by omega), by grind⟩
+  · exact ⟨_, attainableLeast_oneThird (by omega), by grind⟩
+  · by_cases zero : s = 0
+    · subst zero; exact ⟨4, attainableLeast_two_four, by decide⟩
+    · exact ⟨_, attainableLeast_two (by omega), by grind⟩
+
+/-- Any attained maximum satisfies `r² + 3r ≤ 3 h(r) + 4` for every `r ≥ 2`. -/
+theorem Extremal.every_le {h : Nat → Nat} (extremal : Extremal h) {r : Nat} (big : 2 ≤ r) :
+    r * r + 3 * r ≤ 3 * h r + 4 := by
+  obtain ⟨k, least, bound⟩ := attainableLeast_every big
+  have := (extremal r big).2 k (attainable_iff_least.mpr ⟨r, Nat.le_refl r, least⟩)
+  omega
+
 end Erdos336
