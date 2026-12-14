@@ -142,6 +142,67 @@ theorem count_iUnion {ι : Type*} [Fintype ι] (S : ι → Set (ℤ × T))
   simp_rw [hfiber]
   exact sum_comm
 
+@[simp] theorem count_empty (n : ℤ) (R : ℕ) : count (∅ : Set (ℤ × T)) n R = 0 := by
+  classical
+  simp [count, fiber]
+
+theorem count_union_le (A B : Set (ℤ × T)) (n : ℤ) (R : ℕ) :
+    count (A ∪ B) n R ≤ count A n R + count B n R := by
+  classical
+  unfold count
+  rw [← sum_add_distrib]
+  refine sum_le_sum fun i _ => ?_
+  unfold fiber
+  refine (card_le_card fun t ht => ?_).trans (card_union_le _ _)
+  simp only [mem_filter, mem_univ, true_and, mem_union] at ht ⊢
+  exact ht
+
+/-- `fiber` as a filter cardinality, for any decidability instance. -/
+theorem fiber_eq_card (Y : Set (ℤ × T)) (k : ℤ) [DecidablePred fun t : T => (k, t) ∈ Y] :
+    fiber Y k = (univ.filter fun t : T => (k, t) ∈ Y).card := by
+  unfold fiber
+  congr
+
+/-- Splitting `A` along `B`: the part outside `B` plus the part inside `B`. -/
+theorem count_diff_add_inter (A B : Set (ℤ × T)) (n : ℤ) (R : ℕ) :
+    count (A \ B) n R + count (A ∩ B) n R = count A n R := by
+  classical
+  unfold count
+  rw [← sum_add_distrib]
+  refine sum_congr rfl fun i _ => ?_
+  rw [fiber_eq_card, fiber_eq_card, fiber_eq_card, ← card_union_of_disjoint]
+  · congr 1
+    ext t
+    simp only [mem_union, mem_filter, mem_univ, true_and, Set.mem_sdiff, Set.mem_inter_iff]
+    tauto
+  · rw [disjoint_filter]
+    intro t _ h1 h2
+    exact h1.2 h2.2
+
+/-- Moving a window by `d` changes its count by at most `|d| · |T|`. -/
+theorem abs_count_sub_count_le (Z : Set (ℤ × T)) (u v : ℤ) (S : ℕ) :
+    |(count Z v S : ℤ) - count Z u S| ≤ |v - u| * Fintype.card T := by
+  wlog huv : u ≤ v generalizing u v
+  · rw [abs_sub_comm, abs_sub_comm v u]
+    exact this v u (by omega)
+  obtain ⟨d, rfl⟩ : ∃ d : ℕ, v = u + d := ⟨(v - u).toNat, by omega⟩
+  have h1 := count_add Z u S d
+  have h2 := count_add Z u d S
+  rw [Nat.add_comm d S] at h2
+  have h3 := count_le Z (u + S) d
+  have h4 := count_le Z u d
+  have hd : |u + (d : ℤ) - u| = d := by simp
+  rw [hd, abs_sub_le_iff]
+  have e : (count Z (u + d) S : ℤ) - count Z u S = count Z (u + S) d - count Z u d := by
+    have : (count Z u S : ℤ) + count Z (u + S) d = count Z u d + count Z (u + d) S := by
+      exact_mod_cast h1.symm.trans h2
+    linarith
+  have h3' : (count Z (u + S) d : ℤ) ≤ d * Fintype.card T := by exact_mod_cast h3
+  have h4' : (count Z u d : ℤ) ≤ d * Fintype.card T := by exact_mod_cast h4
+  have h5 : (0 : ℤ) ≤ count Z u d := Nat.cast_nonneg _
+  have h6 : (0 : ℤ) ≤ count Z (u + S) d := Nat.cast_nonneg _
+  constructor <;> linarith
+
 theorem window_nonneg (Y : Set (ℤ × T)) (n : ℤ) (R : ℕ) : 0 ≤ window Y n R := by
   unfold window
   positivity
