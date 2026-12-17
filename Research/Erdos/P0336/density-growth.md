@@ -1,6 +1,6 @@
 # Density growth for sumsets in ℤ × T
 
-> **Lean formalization:** [DensityGrowth.lean](../RealLattice/Erdos336Real/DensityGrowth.lean) proves the growth and coverage bounds using the uniform window definition of density. This note gives the informal argument. The [upper-bound argument](upper-bound.md) uses the bounds for Fourier extraction and the lattice lift.
+> **Lean formalization:** [TailDensity/Growth.lean](../../../Mathematics/Combinatorics/Additive/TailDensity/Growth.lean) proves the growth and coverage bounds using the uniform window definition of density. This note gives the informal argument. The [upper-bound argument](upper-bound.md) uses the bounds for Fourier extraction and the lattice lift.
 
 **Main result.** Let $G=\mathbb Z\times T$ with $T$ finite abelian. Suppose $X\subset G$ contains $0$, generates $G$, and has lower uniform tail density at least $\delta$, counted over full fibers. Then $d(kX)\ge\min\bigl(\tfrac12,\ \delta+(k-1)\tfrac{\delta}{13}\bigr)$ for every $k\ge1$. Moreover, $2\lceil 7/\delta\rceil\,X$ contains every element of large enough height. Neither constant depends on $|T|$ or on $X$.
 
