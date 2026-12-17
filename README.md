@@ -7,7 +7,7 @@ In both cases that maximum divided by `r²` tends to `1/3`.
 proves both statements without additional hypotheses. Colin Snyder previously
 formalized the at-most version; see [prior work](#prior-work).
 
-For proof and review conventions, see [TigerStyle for Lean](tigerstyle.md).
+For proof and review conventions, see [TigerStyle for Lean](docs/TigerStyle.md).
 
 ## Verify the result
 
