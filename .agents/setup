@@ -8,9 +8,9 @@ if ! command -v elan >/dev/null; then
 fi
 time elan toolchain install "$(cat lean-toolchain)"
 
-# Cache just the Mathlib modules imported by the separate real-lattice package.
+# Cache only the Mathlib modules imported by this workspace.
 time (
-  cd RealLattice
-  mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' Erdos336Real/*.lean | sort -u)
+  mapfile -t modules < <(git grep -h '^import Mathlib' -- '*.lean' | awk '{print $2}' | sort -u)
+  if (( ${#modules[@]} == 0 )); then exit 0; fi
   lake exe cache get "${modules[@]}"
 )

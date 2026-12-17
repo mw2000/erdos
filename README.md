@@ -11,16 +11,14 @@ For proof and review conventions, see [TigerStyle for Lean](docs/TigerStyle.md).
 
 ## Verify the result
 
-With [Elan](https://lean-lang.org/install/) on `PATH`, run `lake build`.
-Lean is pinned in `lean-toolchain`. The root package has no dependencies.
-For the separate [real-lattice package](RealLattice/lakefile.toml), run
-`lake exe cache get` and then `lake build` from
-`RealLattice/`. Its manifest pins Mathlib to the matching Lean release.
+Run `.agents/setup` to install the pinned Lean toolchain and fetch the
+Mathlib cache. With [Elan](https://lean-lang.org/install/) on `PATH`, run
+`lake build` at the repository root to build both libraries.
 
 From the repository root, check the full theorem and its axioms:
 
 ```sh
-lake -d RealLattice env lean --stdin <<'LEAN'
+lake env lean --stdin <<'LEAN'
 import Erdos336Real
 #check Erdos336Real.problem336_and_least
 #print axioms Erdos336Real.problem336_and_least
@@ -195,5 +193,5 @@ proves that coverage by applying density growth to the quotient lattice.
 
 ```sh
 printf 'import Erdos336.TriangleCover\n#print axioms Erdos336.PlaneLattice.three_mul_le_of_triangleCovers\n#print axioms Erdos336.cyclic_triangle_sharp\n' | lake env lean --stdin
-cd RealLattice && printf 'import Erdos336Real\n#print axioms Erdos336.three_mul_div_le_of_regionCover\n' | lake env lean --stdin
+printf 'import Erdos336Real\n#print axioms Erdos336.three_mul_div_le_of_regionCover\n' | lake env lean --stdin
 ```
