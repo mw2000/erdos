@@ -1,5 +1,5 @@
 name = "mathResearch"
-defaultTargets = ["Erdos336", "Erdos336Real"]
+defaultTargets = ["Mathematics", "Research"]
 
 [[require]]
 name = "mathlib"
@@ -7,10 +7,9 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.31.0"
 
 [[lean_lib]]
-name = "Erdos336"
-globs = ["Erdos336.*"]
+name = "Mathematics"
+globs = ["Mathematics.+"]
 
 [[lean_lib]]
-name = "Erdos336Real"
-srcDir = "RealLattice"
-globs = ["Erdos336Real.*"]
+name = "Research"
+globs = ["Research.+"]
