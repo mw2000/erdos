@@ -1,23 +1,25 @@
-# Mathematical research in Lean
+# Erdos
 
-One Lean 4 workspace for research projects and the mathematics they share.
-Each project keeps its statement, proof, notes, and prior work together.
+A single Lean 4 workspace for mathematical research. Every project here builds against the same pinned Lean and Mathlib, and anything a project proves that is useful beyond that project moves into a shared library. Each new project starts with everything earlier projects proved, and none of it is rebuilt or copied.
 
-| Problem | Result | Proof | Verification |
+Erdős problems are the first research program. The workspace is not limited to them.
+
+## Projects
+
+| Program | Project | Status | Verification |
 | --- | --- | --- | --- |
-| [Erdős #336](https://www.erdosproblems.com/336) | The maximal exact order divided by `r²` tends to `1/3` in both formulations. | [Statement and notes](Research/Erdos/P0336/README.md) | [Jig #426 · prior art](https://jig.so/p/426) |
+| Erdős problems | [#336: exact orders of additive bases](Research/Erdos/P0336/README.md) | Proved, both formulations. Prior art credited. | [Jig #426](https://jig.so/p/426) |
 
-## Layout
+## Shared library
 
-- [Mathematics](Mathematics/) holds reusable results. These modules can import
-  Mathlib and one another, but never a research project.
-- [Research](Research/) groups projects by topic. Start a project with a
-  `Statement.lean` and expose its main theorem through `Solution.lean`.
-  Move results shared across projects into `Mathematics/`.
-- [`docs/TigerStyle.md`](docs/TigerStyle.md) sets the proof and review
-  conventions.
+| Area | Modules | Provides |
+| --- | --- | --- |
+| Fourier analysis | [`Analysis/Fourier/ZMod`](Mathematics/Analysis/Fourier/ZMod/) | Convolution and Parseval on `ZMod N`, box-kernel smoothing, and extraction of a large coefficient away from zero |
+| Additive combinatorics | [`Combinatorics/Additive/TailDensity`](Mathematics/Combinatorics/Additive/TailDensity/) | Tail density in `ℤ × T` and growth of repeated sumsets until they cover all large heights |
+| Geometry | [`Geometry`](Mathematics/Geometry/) | Triangle covering bounds for lattices in `ℤ²` |
+| Natural numbers | [`Data/Nat`](Mathematics/Data/Nat/) | Least witnesses, pigeonhole, and two-digit expansions, without Mathlib |
 
-## Verify
+## Building and verifying
 
 From the repository root:
 
@@ -27,7 +29,4 @@ export PATH="$HOME/.elan/bin:$PATH"
 scripts/verify.sh
 ```
 
-`.agents/setup` installs the pinned Lean toolchain and the Mathlib cache.
-`lake build` alone builds every module. The verification script also checks
-the import boundary, rejects placeholders, and checks the statement and
-axiom dependencies of the published theorem.
+Setup installs the pinned toolchain and fetches the Mathlib cache for the modules in use. `lake build` builds both libraries. `scripts/verify.sh` also treats warnings as errors, rejects placeholders and imports from `Research/` into `Mathematics/`, and checks the statement and axioms of the published #336 theorem.
