@@ -5,8 +5,8 @@ import Mathlib.Analysis.Real.Sqrt
 /-!
 # The correlation upper bound
 
-This file formalizes Lemma 5 of `Research/Erdos/P0336/density-growth.md`: averaged over the band of lags
-`[0, R) × T`, the correlation of `Y` in the window `[u, u + S)` is at most `a² + √V`, where `a`
+This file formalizes Lemma 5 of `Research/Erdos/P0336/density-growth.md`: averaged over the band of
+lags `[0, R) × T`, the correlation of `Y` in the window `[u, u + S)` is at most `a² + √V`, where `a`
 is the density of `Y` in the window and `V` is the variance of its `R`-scale densities.
 
 The proof has two steps.

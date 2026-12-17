@@ -4,8 +4,8 @@ import Research.Erdos.P0336.RegionQuotientCover
 # The note's `X` contains zero and generates the quotient
 
 The density-growth lemma (G2) needs `0 ∈ X` and that every point of `Q = ℤ × ZMod g` is a
-word in `X - X`, written `∃ m, P ∈ m • (X - X)` as in `DensityWords`. Here `X = rSums`, the
-image of lifted sums of `r` members of `A` relative to `u`.
+word in `X - X`, written `∃ m, P ∈ m • (X - X)` as in `TailDensity/Words.lean`. Here `X = rSums`,
+the image of lifted sums of `r` members of `A` relative to `u`.
 
 * `zero_mem_rSums`: `r` copies of `u` lift to `0`.
 * `rSums_generates`: `a` followed by `r - 1` copies of `u`, minus `r` copies of `u`, is the

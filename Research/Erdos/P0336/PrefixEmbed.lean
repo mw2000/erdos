@@ -4,9 +4,9 @@ import Research.Erdos.P0336.Prefix
 /-!
 # Sets of naturals as subsets of `ℤ × Unit`
 
-The density modules work in `ℤ × T` with `T` finite. §4 of `Research/Erdos/P0336/upper-bound.md` applies them
-to `G = ℤ`, which is `ℤ × Unit` with one-element fibers. `liftSet Y` is the image of `Y ⊆ ℕ`
-under the additive map `n ↦ (n, ())`.
+The density modules work in `ℤ × T` with `T` finite. §4 of `Research/Erdos/P0336/upper-bound.md`
+applies them to `G = ℤ`, which is `ℤ × Unit` with one-element fibers. `liftSet Y` is the image of
+`Y ⊆ ℕ` under the additive map `n ↦ (n, ())`.
 
 * `liftSet_nsmul`: the image of a sumset is the sumset of the image.
 * `window_liftSet`: a window starting at a natural `n` has density

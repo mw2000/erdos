@@ -4,8 +4,8 @@ import Research.Erdos.P0336.Statement
 /-!
 # From a basis to the sumsets of `B = A − min A`
 
-§4 of `Research/Erdos/P0336/upper-bound.md` works with `B = A − a₀`, where `a₀ = min A`, so `0 ∈ B`. A sum of
-`K` members of `A` is `K a₀` plus an element of `K • B`, and conversely.
+§4 of `Research/Erdos/P0336/upper-bound.md` works with `B = A − a₀`, where `a₀ = min A`, so `0 ∈ B`.
+A sum of `K` members of `A` is `K a₀` plus an element of `K • B`, and conversely.
 
 * `represents_of_mem_nsmul` and `exists_mem_nsmul_of_represents`: the two directions.
 * `exists_not_mem_nsmul`: if `A` does not cover with `K` summands, then `K • B` misses

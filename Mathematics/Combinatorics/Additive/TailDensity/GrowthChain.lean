@@ -4,8 +4,8 @@ import Mathematics.Combinatorics.Additive.TailDensity.WindowSelect
 /-!
 # The chain of increments inside one window
 
-This file runs Lemma 6 of `Research/Erdos/P0336/density-growth.md` through every layer `X, 2X, …, KX` inside
-one window `[u, u + S)` with one lag scale `R`, as in §7 of the note.
+This file runs Lemma 6 of `Research/Erdos/P0336/density-growth.md` through every layer
+`X, 2X, …, KX` inside one window `[u, u + S)` with one lag scale `R`, as in §7 of the note.
 
 The layers are `(j + 1) • X`. Since `0 ∈ X` they increase, and `x + jX ⊆ (j + 1)X` for `x ∈ X`
 (`layer_subset`, `vadd_layer_subset`).

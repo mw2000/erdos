@@ -3,8 +3,8 @@ import Research.Erdos.P0336.FourierArcLift
 /-!
 # A short interval with near-extremal endpoints
 
-§1 of `Research/Erdos/P0336/upper-bound.md` takes lifts of `A` in an arc of width `w` and two members
-`u, v` whose lift difference `s = y v - y u` satisfies `s ≥ (1 - 1/r) w`. Then `w` is
+§1 of `Research/Erdos/P0336/upper-bound.md` takes lifts of `A` in an arc of width `w` and two
+members `u, v` whose lift difference `s = y v - y u` satisfies `s ≥ (1 - 1/r) w`. Then `w` is
 essentially the actual diameter of the lifts, and `d / s` is controlled by `d / w`.
 
 * `exists_near_extremal`: bounded lifts with two distinct values have an interval

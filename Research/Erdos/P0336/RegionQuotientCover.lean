@@ -10,8 +10,8 @@ and `s = y v - y u = tβ + j₀d`, so `p = (t, s)` has coordinates `(t, j₀)`.
 
 `rSums A y u r β d` is the image in `Q = ℤ × ZMod g` of the lifts of sums of `r`
 members of `A`, taken relative to `u`. This is the note's `X`.
-`mem_nsmul_rSums` unfolds `k • X`, the sumset of `DensityWords` and `DensityLower`:
-its points are images of sums of `k r` members.
+`mem_nsmul_rSums` unfolds `k • X`, the sumset of `TailDensity/Words.lean` and
+`TailDensity/Lower.lean`: its points are images of sums of `k r` members.
 
 `cosetCovers_of_eventually_mem` is the bridge. Suppose `k • X` contains every point of `Q`
 of height at least `H`, which is what (G2) supplies. Take a lattice point

@@ -10,9 +10,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Full-fiber counts in `ℤ × T`
 
-This file sets up the counting used by `Research/Erdos/P0336/density-growth.md`, §1. The group is `ℤ × T` with
-`T` finite, and the *height* of `(n, t)` is `n`. Every count is over full fibers: a window of
-heights `[n, n + R)` contains `R * |T|` elements.
+This file sets up the counting used by `Research/Erdos/P0336/density-growth.md`, §1. The group
+is `ℤ × T` with `T` finite, and the *height* of `(n, t)` is `n`. Every count is over full
+fibers: a window of heights `[n, n + R)` contains `R * |T|` elements.
 
 * `fiber Y k` counts the elements of `Y` at height `k`.
 * `count Y n R` counts the elements of `Y` with height in `[n, n + R)`.

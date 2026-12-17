@@ -8,9 +8,9 @@ import Mathlib.Tactic.Linarith
 /-!
 # Lower uniform tail density
 
-This file formalizes Lemma 1 of `Research/Erdos/P0336/density-growth.md`. The note defines the lower uniform
-tail density as `d(Y) = lim_R liminf_n Y(n, R)`. Here `density Y` is the supremum of the levels
-`x` that all far windows of one fixed length reach. The two properties of the note,
+This file formalizes Lemma 1 of `Research/Erdos/P0336/density-growth.md`. The note defines the lower
+uniform tail density as `d(Y) = lim_R liminf_n Y(n, R)`. Here `density Y` is the supremum of the
+levels `x` that all far windows of one fixed length reach. The two properties of the note,
 
 * (P) `density_sub_le_window`: for every `η > 0`, every long enough window far enough out has
   `Y(n, R) ≥ d(Y) - η`, and

@@ -3,10 +3,10 @@ import Mathematics.Combinatorics.Additive.TailDensity.Upper
 /-!
 # The increment inside one window
 
-This file formalizes Lemma 6 of `Research/Erdos/P0336/density-growth.md`. Inside a window where layer `Y` has
-density `a`, the next layer gains `Δ ≥ δ₀/13 - ξ/(12 δ₀)`, provided the averaged correlation is
-squeezed between the lower bound of Lemma 4, summed over a dense set of short lags, and the upper
-bound `a² + ξ₃` of Lemma 5.
+This file formalizes Lemma 6 of `Research/Erdos/P0336/density-growth.md`. Inside a window where
+layer `Y` has density `a`, the next layer gains `Δ ≥ δ₀/13 - ξ/(12 δ₀)`, provided the averaged
+correlation is squeezed between the lower bound of Lemma 4, summed over a dense set of short lags,
+and the upper bound `a² + ξ₃` of Lemma 5.
 
 The algebra (`increment_ge`) follows the note's proof in three named steps.
 

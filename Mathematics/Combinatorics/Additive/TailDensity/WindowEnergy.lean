@@ -4,7 +4,8 @@ import Mathlib.Algebra.BigOperators.Field
 /-!
 # Variance is bounded by an energy drop
 
-This file proves the single-layer estimate behind Lemma 7 of `Research/Erdos/P0336/density-growth.md`.
+This file proves the single-layer estimate behind Lemma 7 of
+`Research/Erdos/P0336/density-growth.md`.
 
 Fix a start `u₀` and `N` window starts `u₀, …, u₀ + N - 1`. The *energy* of `Y` at scale `R`
 is `∑_{u < N} Y(u₀ + u, R)²`. All scales use the same `N` starts, so energies telescope over a

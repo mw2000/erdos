@@ -4,8 +4,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # From coset coverage to an exact-order bound
 
-This is the final representation step of `Research/Erdos/P0336/upper-bound.md` §1. Fix lifts `y` of a
-basis `A` in an arc `[γ_A, γ_A + w]`, members `u, v` with step `s = y v - y u > 0`, and
+This is the final representation step of `Research/Erdos/P0336/upper-bound.md` §1. Fix lifts `y` of
+a basis `A` in an arc `[γ_A, γ_A + w]`, members `u, v` with step `s = y v - y u > 0`, and
 `p = (v - u, s)`. The density-growth lemma, applied in the quotient `L / ℤp`, says that
 every lattice point of large height is a sum of `m` lifts plus a multiple of `p`. That
 coverage is a hypothesis here (`CosetCovers`), stated only for the window

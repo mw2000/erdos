@@ -15,7 +15,7 @@ Step 3 of §4 of `Research/Erdos/P0336/upper-bound.md` compares `1_S` with its t
   most `2 (h η + b)`.
 -/
 
-open Finset ZModFourier
+open Finset
 open scoped Pointwise
 
 namespace Erdos336Real

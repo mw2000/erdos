@@ -4,8 +4,8 @@ import Mathlib.Algebra.Group.Prod
 /-!
 # Doubling covers the tail
 
-This file formalizes Lemma 2 of `Research/Erdos/P0336/density-growth.md`: if `d(Y) > 1/2` then `Y + Y` contains
-every element of `ℤ × T` of large enough height.
+This file formalizes Lemma 2 of `Research/Erdos/P0336/density-growth.md`: if `d(Y) > 1/2` then
+`Y + Y` contains every element of `ℤ × T` of large enough height.
 
 For `g = (n, f)`, take the heights `I = [N₀, n - N₀]`. Both `Y ∩ (I × T)` and its reflection
 `g - (Y ∩ (I × T))` are subsets of `I × T` with more than half of its elements, so they meet.

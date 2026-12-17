@@ -4,11 +4,11 @@ import Research.Erdos.P0336.RegionRepresentation
 /-!
 # The density of the note's `X` in the quotient
 
-This is \"Density in full fibers\" of `Research/Erdos/P0336/upper-bound.md` §1. Let `A` have order at most
-`r ≥ 5`, with lifts in an arc of width `w ≤ C/r²`, near-extremal members `u, v`
+This is \"Density in full fibers\" of `Research/Erdos/P0336/upper-bound.md` §1. Let `A` have order
+at most `r ≥ 5`, with lifts in an arc of width `w ≤ C/r²`, near-extremal members `u, v`
 (`(r - 1) w ≤ r s` for `s = y v - y u`), and lift lattice `{(n, nβ + jd)}` with `d ≥ 1`.
 Then `X = rSums` has lower uniform density at least `1/(5C)` in `Q = ℤ × ZMod g`
-(`density_rSums_ge`), measured with `DensityTail.density` over full fibers.
+(`density_rSums_ge`), measured with `TailDensity.density` over full fibers.
 
 For every large `M`, the weak cover writes `M` as a sum of `k ≤ r` members. Padding with
 `r - k` copies of `u` gives a lifted `r`-sum whose first coordinate is `M - k u` and

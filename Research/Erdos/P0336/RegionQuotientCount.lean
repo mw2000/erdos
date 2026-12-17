@@ -4,9 +4,9 @@ import Mathematics.Combinatorics.Additive.TailDensity.Tail
 /-!
 # Counting lifts in the quotient `ℤ × ZMod g`
 
-This is the counting half of "Density in full fibers" in `Research/Erdos/P0336/upper-bound.md`
-§1, stated for the `count`, `window` and `density` of `DensityCount` and
-`DensityTail` with `T = ZMod g`. Write `vert (n, j) = nβ + jd` for the vertical
+This is the counting half of "Density in full fibers" in
+`Research/Erdos/P0336/upper-bound.md` §1, stated for `TailDensity.count`, `TailDensity.window`
+and `TailDensity.density` with `T = ZMod g`. Write `vert (n, j) = nβ + jd` for the vertical
 coordinate of a point of `L`, `κ = s / (d g)` and `E = |t| Y / s`.
 
 * `fiber_card_le`: points of `L` with `|vert| ≤ Y` that share an image in `Q`

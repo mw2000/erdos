@@ -5,8 +5,8 @@ import Research.Erdos.P0336.RegionRepresentationBound
 /-!
 # The one-third upper bound from two outstanding hypotheses
 
-This module chains §4 and §1 of `Research/Erdos/P0336/upper-bound.md` for every basis. Only two inputs
-remain, and both are stated as explicit propositions:
+This module chains §4 and §1 of `Research/Erdos/P0336/upper-bound.md` for every basis. Only two
+inputs remain, and both are stated as explicit propositions:
 
 * `UniformPrefix` is (U) at `c = 1/1300`. For `r ≥ 100` and every basis `A` of order at
   most `r` with an exact order, the shift `B = A − min A` has `⌈r²/100⌉ • B` meeting every
@@ -29,7 +29,7 @@ The chain for one basis with `r ≥ 100` and exact order `D > r²/3` (`latticeBo
 order of `Problem336` and the least order of `ProblemLeast`.
 -/
 
-open Erdos336 Real ZModFourier
+open Erdos336 Real
 open scoped Pointwise
 
 namespace Erdos336Real

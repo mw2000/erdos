@@ -4,8 +4,8 @@ import Research.Erdos.P0336.PrefixLimit
 /-!
 # A large exact order forces a thin character
 
-This file states §4 of `Research/Erdos/P0336/upper-bound.md` for a basis, with uniform density (U) as an
-explicit hypothesis. Let `a₀ = min A`, `B = A − a₀`, `r ≥ 100`, and let `A` have order at most
+This file states §4 of `Research/Erdos/P0336/upper-bound.md` for a basis, with uniform density (U)
+as an explicit hypothesis. Let `a₀ = min A`, `B = A − a₀`, `r ≥ 100`, and let `A` have order at most
 `r` and exact order `D > r² / 3`. The note's constants are
 
 * `t₀ = ⌈r² / 100⌉`, the level where (U) holds;
@@ -18,7 +18,7 @@ explicit hypothesis. Let `a₀ = min A`, `B = A − a₀`, `r ≥ 100`, and let 
 Its last hypothesis is in the form `exists_arc_of_thin_character` takes.
 -/
 
-open Erdos336 Real ZModFourier
+open Erdos336 Real
 open scoped Pointwise
 
 namespace Erdos336Real

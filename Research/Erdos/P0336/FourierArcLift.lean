@@ -17,7 +17,7 @@ import Research.Erdos.P0336.RegionBasis
   so `θ` is an integer.
 -/
 
-open Erdos336 ZModFourier
+open Erdos336
 
 namespace Erdos336Real
 

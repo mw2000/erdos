@@ -211,7 +211,8 @@ theorem exists_corner {W V : Nat} (widthPos : 0 < W) (heightPos : 0 < V)
   by_cases inside : ∃ a b, Λ.Mem a b ∧ 0 < a ∧ 0 < b ∧ a < W ∧ b < V
   · obtain ⟨a, b, mem, aPos, bPos, aLt, bLt⟩ := inside
     obtain ⟨u, ⟨uPos, v, memUV, vPos, uLt, vLt⟩, least⟩ :=
-      Nat.exists_least (P := fun k : Nat => 0 < k ∧ ∃ b : Int, Λ.Mem k b ∧ 0 < b ∧ (k : Int) < W ∧ b < V)
+      Nat.exists_least
+        (P := fun k : Nat => 0 < k ∧ ∃ b : Int, Λ.Mem k b ∧ 0 < b ∧ (k : Int) < W ∧ b < V)
         a.toNat ⟨by omega, b, mem_of_eq mem (by omega) rfl, bPos, by omega, bLt⟩
     refine ⟨u, v.toNat, uPos, by omega, by omega, by omega,
       Or.inl (mem_of_eq memUV rfl (by omega)), fun a' b' mem' aPos' bPos' aLt' bLt' => ?_⟩
@@ -278,7 +279,8 @@ theorem lIndex_injective {W u v x y x' y' : Nat}
     (same : lIndex W u v x y = lIndex W u v x' y') : x = x' ∧ y = y' := by
   unfold lIndex at same
   by_cases low : y < v <;> by_cases low' : y' < v <;> simp only [low, low', ↓reduceIte] at same
-  · exact Nat.add_mul_inj_of_lt inShape.1 inShape'.1 (by rw [Nat.add_comm x, Nat.add_comm x']; exact same)
+  · exact Nat.add_mul_inj_of_lt inShape.1 inShape'.1
+      (by rw [Nat.add_comm x, Nat.add_comm x']; exact same)
   · have : (y + 1) * W ≤ v * W := Nat.mul_le_mul_right W (by omega)
     rw [Nat.succ_mul] at this
     omega

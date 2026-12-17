@@ -6,8 +6,8 @@ import Research.Erdos.P0336.PrefixUniform
 /-!
 # Diverging moduli and the limiting character
 
-Step 4 of §4 of `Research/Erdos/P0336/upper-bound.md` runs Steps 1–3 for infinitely many bad integers and
-passes to a limit. `exists_thin_character_of_prefix` does this for any `B ∋ 0`:
+Step 4 of §4 of `Research/Erdos/P0336/upper-bound.md` runs Steps 1–3 for infinitely many bad
+integers and passes to a limit. `exists_thin_character_of_prefix` does this for any `B ∋ 0`:
 
 * for each `i`, a bad integer `n ≥ i` outside `K • B` gives a modulus `h ∈ r • B` with
   `4h ≤ n ≤ 5h`, so the moduli diverge;

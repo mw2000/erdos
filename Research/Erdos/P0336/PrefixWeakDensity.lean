@@ -5,8 +5,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # The sumset `rB` has uniform density at least `1 / r` and generates `ℤ`
 
-§4 of `Research/Erdos/P0336/upper-bound.md` applies (G1) to `X = rB` in `G = ℤ`, where `B = A − min A` and `A`
-has order at most `r`. This file supplies two hypotheses of (G1).
+§4 of `Research/Erdos/P0336/upper-bound.md` applies (G1) to `X = rB` in `G = ℤ`, where
+`B = A − min A` and `A` has order at most `r`. This file supplies two hypotheses of (G1).
 
 * `le_mul_windowCount`: every large `x` is `j a₀ + y` with `1 ≤ j ≤ r` and `y ∈ rB`, so a
   window of length `R` far out satisfies `R ≤ r |rB ∩ I|`, where `I` is the window extended

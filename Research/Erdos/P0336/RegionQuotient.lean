@@ -23,7 +23,7 @@ coordinate is the note's height up to the positive factor `dg/s`:
   `(d g / s) · (quotientHom (n, j)).1 = n - t (nβ + jd) / s`  (`height_eq`).
 
 So the torsion `ZMod g` is the kernel of the height, as the note says, and
-the target is the group `ℤ × T` of `DensityCount` with `T = ZMod g`. The
+the target is the group `ℤ × T` of `TailDensity` with `T = ZMod g`. The
 kernel test needs no coprimality lemma: `n b = j a` already gives
 `n = a (n x + j y)` and `j = b (n x + j y)`.
 -/

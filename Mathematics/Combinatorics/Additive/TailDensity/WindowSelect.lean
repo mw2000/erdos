@@ -3,8 +3,8 @@ import Mathematics.Combinatorics.Additive.TailDensity.WindowEnergy
 /-!
 # One window homogeneous in every layer
 
-This file formalizes Lemma 7 of `Research/Erdos/P0336/density-growth.md`: there is one scale `i` and one window
-start `u` at which every layer has small `lagVariance` and the top layer is close to its
+This file formalizes Lemma 7 of `Research/Erdos/P0336/density-growth.md`: there is one scale `i` and
+one window start `u` at which every layer has small `lagVariance` and the top layer is close to its
 density.
 
 The statement differs from the note in how the long window enters.

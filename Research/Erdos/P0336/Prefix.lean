@@ -4,8 +4,8 @@ import Mathlib.Algebra.Group.Pointwise.Set.Basic
 /-!
 # Prefix sets modulo `h`
 
-§4 of `Research/Erdos/P0336/upper-bound.md` reduces the sumsets `tB ⊆ ℕ` modulo a large `h`, keeping only
-their elements below `h`: `S_t = (tB ∩ [0, h)) mod h`. Since every residue has exactly one
+§4 of `Research/Erdos/P0336/upper-bound.md` reduces the sumsets `tB ⊆ ℕ` modulo a large `h`, keeping
+only their elements below `h`: `S_t = (tB ∩ [0, h)) mod h`. Since every residue has exactly one
 representative in `[0, h)`, namely `x.val`, a residue `x` lies in the prefix set of `T` exactly
 when `x.val ∈ T` (`mem_prefixSet`).
 

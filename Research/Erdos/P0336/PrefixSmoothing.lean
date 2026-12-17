@@ -3,9 +3,9 @@ import Research.Erdos.P0336.Prefix
 /-!
 # The exceptional interval for the smoothed prefix
 
-In Step 1 of §4 of `Research/Erdos/P0336/upper-bound.md`, `f_L(x) = (1/L) ∑_{j<L} f(x − j)` is the average of
-`f = 1_S` over the window `[x − L + 1, x]`. For a residue `x` with `x.val ≥ 2L`, that window
-lies in `[L, h)`, so it does not wrap around and its average is the window count of `T`
+In Step 1 of §4 of `Research/Erdos/P0336/upper-bound.md`, `f_L(x) = (1/L) ∑_{j<L} f(x − j)` is the
+average of `f = 1_S` over the window `[x − L + 1, x]`. For a residue `x` with `x.val ≥ 2L`, that
+window lies in `[L, h)`, so it does not wrap around and its average is the window count of `T`
 divided by `L`. Uniform density (U) then gives `f_L x ≥ c` (`le_conv_prefix_boxKernel`).
 The residues below `2L` form the exceptional interval `exceptional L`, of size at most `2L`,
 so `7 |E| ≤ h` once `14 L ≤ h` (`seven_mul_card_exceptional_le`). These are the hypotheses

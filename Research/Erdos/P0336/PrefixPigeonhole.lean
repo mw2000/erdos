@@ -3,8 +3,8 @@ import Research.Erdos.P0336.Prefix
 /-!
 # A prefix set with a small increment
 
-§4 of `Research/Erdos/P0336/upper-bound.md` chooses `t` with a small increment `|S_{t+1} \ S_t|`. With
-`0 ∈ B` the prefix sets `S_t` grow with `t`, so over `m` consecutive values of `t` their
+§4 of `Research/Erdos/P0336/upper-bound.md` chooses `t` with a small increment `|S_{t+1} \ S_t|`.
+With `0 ∈ B` the prefix sets `S_t` grow with `t`, so over `m` consecutive values of `t` their
 increments telescope to at most `|S_{t₀ + m}| ≤ h`. One of them is therefore at most `h / m`
 (`exists_small_increment`). The note takes `m ≥ r²/100 − 2`, giving `η ≤ 200 / r²`.
 -/
